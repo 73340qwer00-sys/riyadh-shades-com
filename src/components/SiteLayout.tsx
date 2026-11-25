@@ -55,7 +55,16 @@ export function SiteFooter() {
         </div>
         <div>
           <h4 className="font-bold">تواصل معنا</h4>
-          <p className="mt-2 text-sm text-muted-foreground">جوال: <a dir="ltr" href={`tel:${site.phone}`} className="hover:text-primary">{site.phone}</a></p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            <span dir="ltr" className="inline-block">
+              <a dir="ltr" href={`tel:${site.phone}`} className="hover:text-primary">{site.phone}</a>
+            </span>
+          </p>
+          <p className="text-sm text-muted-foreground">
+            <span dir="ltr" className="inline-block">
+              <a dir="ltr" href="https://riyadhawnings.app" className="hover:text-primary">riyadhawnings.app</a>
+            </span>
+          </p>
           <p className="text-sm text-muted-foreground">المدينة: {site.city}</p>
         </div>
       </div>
