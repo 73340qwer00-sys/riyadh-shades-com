@@ -21,6 +21,10 @@ import csGarage from "@/assets/carshade-c35a94dcc957fbdba6b8d03edcf6d1b6.jpg.ass
 import hgClosed from "@/assets/hangar-12a36d3575fa0985aa246979208037e4.jpg.asset.json";
 import hgFrame from "@/assets/hangar-92620b2db1efeefe749389848e337b42.jpg.asset.json";
 import hgWide from "@/assets/hangar-fa41f8491326f3ada55fd5a4868c15c1.jpg.asset.json";
+import pgLouver from "@/assets/pergola-b8d9283e263f6aff6f58deb77659afd3.jpg.asset.json";
+import pgWoodWall from "@/assets/pergola-40f5009c9ff3c7eb74f5881e634aeb76_1.jpg.asset.json";
+import pgFirepit from "@/assets/pergola-9d9e2db398e14fcc6fd67133e0b28386.jpg.asset.json";
+import pgCantilever from "@/assets/pergola-5816c8dc0906adf7fbfa244fce038343.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -62,6 +66,10 @@ export const gallery: { category: GalleryCategory; title: string; img: string }[
   { category: "سواتر", title: "سواتر حديد على سور السطح", img: scrRoof.url },
   { category: "سواتر", title: "سواتر حديد أعلى السور", img: scrYard.url },
   { category: "برجولات", title: "برجولات حدائق", img: pergola },
+  { category: "برجولات", title: "برجولا حديد شرائح سوداء", img: pgLouver.url },
+  { category: "برجولات", title: "برجولا حديد مع تكسية خشبية", img: pgWoodWall.url },
+  { category: "برجولات", title: "برجولا حديد مع جلسة ومنقل", img: pgFirepit.url },
+  { category: "برجولات", title: "برجولا حديد كابولي", img: pgCantilever.url },
   { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
   { category: "هناجر", title: "هناجر حديد", img: hangar },
   { category: "هناجر", title: "مستودع حديد مغلق", img: hgClosed.url },
