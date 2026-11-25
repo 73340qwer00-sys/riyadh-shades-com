@@ -18,6 +18,9 @@ import csCourt from "@/assets/carshade-89ce4eb9f5d14982ce4810a122611539.jpg.asse
 import csSeat from "@/assets/carshade-0138c9815fbd74adaef61f41f2721e0a.jpg.asset.json";
 import csCant from "@/assets/carshade-e22517b98296b1cbeab9674d7315e5b9_4.jpg.asset.json";
 import csGarage from "@/assets/carshade-c35a94dcc957fbdba6b8d03edcf6d1b6.jpg.asset.json";
+import hgClosed from "@/assets/hangar-12a36d3575fa0985aa246979208037e4.jpg.asset.json";
+import hgFrame from "@/assets/hangar-92620b2db1efeefe749389848e337b42.jpg.asset.json";
+import hgWide from "@/assets/hangar-fa41f8491326f3ada55fd5a4868c15c1.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -61,6 +64,9 @@ export const gallery: { category: GalleryCategory; title: string; img: string }[
   { category: "برجولات", title: "برجولات حدائق", img: pergola },
   { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
   { category: "هناجر", title: "هناجر حديد", img: hangar },
+  { category: "هناجر", title: "مستودع حديد مغلق", img: hgClosed.url },
+  { category: "هناجر", title: "هيكل هنجر جملوني", img: hgFrame.url },
+  { category: "هناجر", title: "هنجر مستودع واسع", img: hgWide.url },
   { category: "سندويتش بنل", title: "غرفة سندويتش بنل", img: spRoom.url },
   { category: "سندويتش بنل", title: "تركيب سندويتش بنل", img: spInstall.url },
   { category: "سندويتش بنل", title: "كشك سندويتش بنل", img: spKiosk.url },
