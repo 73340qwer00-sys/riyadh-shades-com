@@ -8,6 +8,10 @@ import spRoom from "@/assets/sandwich-panel-6664185b901de42ab437daa0474bf28a.jpg
 import spInstall from "@/assets/sandwich-panel-9b5488e4be1ad8833e32e5e49482ffbf.jpg.asset.json";
 import spKiosk from "@/assets/sandwich-panel-6ec565b2e46e677c42e4bee58b51fa87.jpg.asset.json";
 import spCorridor from "@/assets/sandwich-panel-8806be866b992ca7c558a3a2e2d2e447.jpg.asset.json";
+import scrWrought from "@/assets/screen-eff12790659244b812ad0024d8da2f89.jpg.asset.json";
+import scrCream from "@/assets/screen-0269178e00149a52f274cd5b73574882.jpg.asset.json";
+import scrRoof from "@/assets/screen-4f9500e6c38c3cb909227eaf2f4cbc87.jpg.asset.json";
+import scrYard from "@/assets/screen-5a5287dd269cd6c61e5bbb3bc2aa634e_1.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -38,6 +42,10 @@ export const gallery: { category: GalleryCategory; title: string; img: string }[
   { category: "مظلات", title: "مظلات سيارات", img: carShade },
   { category: "مظلات", title: "مظلات مسابح", img: pool },
   { category: "سواتر", title: "سواتر حديد", img: screens },
+  { category: "سواتر", title: "سواتر حديد مجدول", img: scrWrought.url },
+  { category: "سواتر", title: "سواتر حديد مجدول سكري", img: scrCream.url },
+  { category: "سواتر", title: "سواتر حديد على سور السطح", img: scrRoof.url },
+  { category: "سواتر", title: "سواتر حديد أعلى السور", img: scrYard.url },
   { category: "برجولات", title: "برجولات حدائق", img: pergola },
   { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
   { category: "هناجر", title: "هناجر حديد", img: hangar },
