@@ -4,6 +4,10 @@ import pergola from "@/assets/pergola.jpg";
 import screens from "@/assets/screens.jpg";
 import hangar from "@/assets/hangar.jpg";
 import pool from "@/assets/pool-shade.jpg";
+import spRoom from "@/assets/sandwich-panel-6664185b901de42ab437daa0474bf28a.jpg.asset.json";
+import spInstall from "@/assets/sandwich-panel-9b5488e4be1ad8833e32e5e49482ffbf.jpg.asset.json";
+import spKiosk from "@/assets/sandwich-panel-6ec565b2e46e677c42e4bee58b51fa87.jpg.asset.json";
+import spCorridor from "@/assets/sandwich-panel-8806be866b992ca7c558a3a2e2d2e447.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -27,7 +31,7 @@ export const screenTypes = ["سواتر خشبية", "سواتر قماش", "س�
 export const otherTypes = ["قرميد", "ساندوتش بنل", "شبوك", "تنسيق حدائق", "مخارج الطوارئ", "أعمال حدادة"];
 
 // معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
-export const galleryCategories = ["مظلات", "سواتر", "برجولات", "بيوت شعر", "هناجر"] as const;
+export const galleryCategories = ["مظلات", "سواتر", "برجولات", "بيوت شعر", "هناجر", "سندويتش بنل"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
@@ -37,4 +41,8 @@ export const gallery: { category: GalleryCategory; title: string; img: string }[
   { category: "برجولات", title: "برجولات حدائق", img: pergola },
   { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
   { category: "هناجر", title: "هناجر حديد", img: hangar },
+  { category: "سندويتش بنل", title: "غرفة سندويتش بنل", img: spRoom.url },
+  { category: "سندويتش بنل", title: "تركيب سندويتش بنل", img: spInstall.url },
+  { category: "سندويتش بنل", title: "كشك سندويتش بنل", img: spKiosk.url },
+  { category: "سندويتش بنل", title: "تقفيل ممر بالسندويتش بنل", img: spCorridor.url },
 ];
