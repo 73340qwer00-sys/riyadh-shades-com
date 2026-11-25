@@ -12,6 +12,12 @@ import scrWrought from "@/assets/screen-eff12790659244b812ad0024d8da2f89.jpg.ass
 import scrCream from "@/assets/screen-0269178e00149a52f274cd5b73574882.jpg.asset.json";
 import scrRoof from "@/assets/screen-4f9500e6c38c3cb909227eaf2f4cbc87.jpg.asset.json";
 import scrYard from "@/assets/screen-5a5287dd269cd6c61e5bbb3bc2aa634e_1.jpg.asset.json";
+import csBeige from "@/assets/carshade-8151f5c9f527772a2cddec6437cc4dd2_2.jpg.asset.json";
+import csBlue from "@/assets/carshade-eea8aebb2f8e45926c0cb9ec6d9a2606.jpg.asset.json";
+import csCourt from "@/assets/carshade-89ce4eb9f5d14982ce4810a122611539.jpg.asset.json";
+import csSeat from "@/assets/carshade-0138c9815fbd74adaef61f41f2721e0a.jpg.asset.json";
+import csCant from "@/assets/carshade-e22517b98296b1cbeab9674d7315e5b9_4.jpg.asset.json";
+import csGarage from "@/assets/carshade-c35a94dcc957fbdba6b8d03edcf6d1b6.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -35,12 +41,18 @@ export const screenTypes = ["سواتر خشبية", "سواتر قماش", "س�
 export const otherTypes = ["قرميد", "ساندوتش بنل", "شبوك", "تنسيق حدائق", "مخارج الطوارئ", "أعمال حدادة"];
 
 // معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
-export const galleryCategories = ["مظلات", "سواتر", "برجولات", "بيوت شعر", "هناجر", "سندويتش بنل"] as const;
+export const galleryCategories = ["مظلات", "مظلات سيارات", "سواتر", "برجولات", "بيوت شعر", "هناجر", "سندويتش بنل"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
   { category: "مظلات", title: "مظلات سيارات", img: carShade },
   { category: "مظلات", title: "مظلات مسابح", img: pool },
+  { category: "مظلات سيارات", title: "مظلة سيارات قماش بيج", img: csBeige.url },
+  { category: "مظلات سيارات", title: "مظلة سيارات مقوسة زرقاء", img: csBlue.url },
+  { category: "مظلات سيارات", title: "مظلة سيارات كابولي", img: csCant.url },
+  { category: "مظلات سيارات", title: "مظلة سيارات كراج", img: csGarage.url },
+  { category: "مظلات سيارات", title: "مظلة قماش للحوش", img: csCourt.url },
+  { category: "مظلات سيارات", title: "مظلة قماش للجلسة", img: csSeat.url },
   { category: "سواتر", title: "سواتر حديد", img: screens },
   { category: "سواتر", title: "سواتر حديد مجدول", img: scrWrought.url },
   { category: "سواتر", title: "سواتر حديد مجدول سكري", img: scrCream.url },
