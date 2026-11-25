@@ -48,30 +48,24 @@ export const screenTypes = ["سواتر خشبية", "سواتر قماش", "س�
 export const otherTypes = ["قرميد", "ساندوتش بنل", "شبوك", "تنسيق حدائق", "مخارج الطوارئ", "أعمال حدادة"];
 
 // معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
-export const galleryCategories = ["مظلات", "مظلات سيارات", "سواتر", "برجولات", "بيوت شعر", "هناجر", "سندويتش بنل"] as const;
+export const galleryCategories = ["مظلات سيارات", "سواتر", "برجولات", "هناجر", "سندويتش بنل"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
-  { category: "مظلات", title: "مظلات سيارات", img: carShade },
-  { category: "مظلات", title: "مظلات مسابح", img: pool },
   { category: "مظلات سيارات", title: "مظلة سيارات قماش بيج", img: csBeige.url },
   { category: "مظلات سيارات", title: "مظلة سيارات مقوسة زرقاء", img: csBlue.url },
   { category: "مظلات سيارات", title: "مظلة سيارات كابولي", img: csCant.url },
   { category: "مظلات سيارات", title: "مظلة سيارات كراج", img: csGarage.url },
   { category: "مظلات سيارات", title: "مظلة قماش للحوش", img: csCourt.url },
   { category: "مظلات سيارات", title: "مظلة قماش للجلسة", img: csSeat.url },
-  { category: "سواتر", title: "سواتر حديد", img: screens },
   { category: "سواتر", title: "سواتر حديد مجدول", img: scrWrought.url },
   { category: "سواتر", title: "سواتر حديد مجدول سكري", img: scrCream.url },
   { category: "سواتر", title: "سواتر حديد على سور السطح", img: scrRoof.url },
   { category: "سواتر", title: "سواتر حديد أعلى السور", img: scrYard.url },
-  { category: "برجولات", title: "برجولات حدائق", img: pergola },
   { category: "برجولات", title: "برجولا حديد شرائح سوداء", img: pgLouver.url },
   { category: "برجولات", title: "برجولا حديد مع تكسية خشبية", img: pgWoodWall.url },
   { category: "برجولات", title: "برجولا حديد مع جلسة ومنقل", img: pgFirepit.url },
   { category: "برجولات", title: "برجولا حديد كابولي", img: pgCantilever.url },
-  { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
-  { category: "هناجر", title: "هناجر حديد", img: hangar },
   { category: "هناجر", title: "مستودع حديد مغلق", img: hgClosed.url },
   { category: "هناجر", title: "هيكل هنجر جملوني", img: hgFrame.url },
   { category: "هناجر", title: "هنجر مستودع واسع", img: hgWide.url },
