@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
-import { slides, mainWorks, shadeTypes, screenTypes, otherTypes } from "@/lib/services";
+import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes } from "@/lib/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,25 +76,40 @@ function TypeList({ title, hl, items }: { title: string; hl: string; items: stri
   );
 }
 
+function Gallery() {
+  const [cat, setCat] = useState<GalleryCategory | "الكل">("الكل");
+  const items = cat === "الكل" ? gallery : gallery.filter((g) => g.category === cat);
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-20">
+      <SectionTitle a="معرض" b="أعمالنا" />
+      <div className="mb-8 flex flex-wrap justify-center gap-2">
+        {(["الكل", ...galleryCategories] as const).map((c) => (
+          <button key={c} onClick={() => setCat(c)} className={`rounded-sm border px-4 py-2 text-sm font-bold transition ${cat === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-primary"}`}>
+            {c}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((w, k) => (
+          <a key={w.title + k} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm">
+            <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <div className="absolute inset-0 bg-card-overlay" />
+            <div className="absolute bottom-0 right-0 p-5">
+              <span className="text-xs text-primary">{w.category}</span>
+              <h3 className="text-2xl font-black">{w.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
     <main>
       <Hero />
-      <section className="mx-auto max-w-6xl px-4 py-20">
-        <SectionTitle a="اعمالنا" b="الرئيسية" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {mainWorks.map((w) => (
-            <a key={w.title} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm">
-              <img src={w.img} alt={w.title} loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-card-overlay" />
-              <div className="absolute bottom-0 right-0 p-5">
-                <h3 className="text-2xl font-black">{w.title}</h3>
-                <span className="mt-1 block h-0.5 w-8 bg-primary transition-all group-hover:w-16" />
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
+      <Gallery />
       <section className="bg-card/40 py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle a="اعمال" b="متنوعة" />

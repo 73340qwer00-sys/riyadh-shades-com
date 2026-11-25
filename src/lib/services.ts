@@ -25,3 +25,16 @@ export const mainWorks = [
 export const shadeTypes = ["مظلات الشد الانشائي", "مظلات مساجد", "مظلات الاسواق", "مظلات لكسان", "مظلات بي في سي", "مظلات سيارات", "مظلات مسابح", "مظلات مدارس"];
 export const screenTypes = ["سواتر خشبية", "سواتر قماش", "سواتر حديد", "سواتر مدارس", "سواتر بلاستيك"];
 export const otherTypes = ["قرميد", "ساندوتش بنل", "شبوك", "تنسيق حدائق", "مخارج الطوارئ", "أعمال حدادة"];
+
+// معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
+export const galleryCategories = ["مظلات", "سواتر", "برجولات", "بيوت شعر", "هناجر"] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
+  { category: "مظلات", title: "مظلات سيارات", img: carShade },
+  { category: "مظلات", title: "مظلات مسابح", img: pool },
+  { category: "سواتر", title: "سواتر حديد", img: screens },
+  { category: "برجولات", title: "برجولات حدائق", img: pergola },
+  { category: "بيوت شعر", title: "بيوت شعر ملكية", img: tent },
+  { category: "هناجر", title: "هناجر حديد", img: hangar },
+];
