@@ -1,23 +1,118 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
+import { slides, mainWorks, shadeTypes, screenTypes, otherTypes } from "@/lib/services";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `${site.name} | مظلات وسواتر وبرجولات في الرياض` },
+      { name: "description", content: "تركيب جميع أنواع المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في الرياض بأفضل الأسعار." },
+      { property: "og:title", content: `${site.name} | مظلات وسواتر في الرياض` },
+      { property: "og:description", content: "تركيب مظلات وسواتر وبرجولات وبيوت شعر وهناجر بجودة عالية." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function SectionTitle({ a, b }: { a: string; b: string }) {
+  return (
+    <div className="mb-10 text-center">
+      <h2 className="text-3xl font-black md:text-4xl">{a} <span className="text-primary">{b}</span></h2>
+      <span className="mx-auto mt-4 block h-0.5 w-10 bg-primary" />
+    </div>
+  );
+}
+
+function Hero() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 5000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <section className="relative h-[80vh] min-h-[480px] overflow-hidden">
+      {slides.map((s, k) => (
+        <img key={k} src={s.img} alt={s.hl} width={1600} height={912} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} />
+      ))}
+      <div className="absolute inset-0 bg-overlay" />
+      <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-4">
+        <div key={i} className="max-w-xl animate-fade-up">
+          <p className="text-2xl font-bold md:text-4xl">نقوم بعمل جميع</p>
+          <h1 className="mt-2 text-4xl font-black leading-tight md:text-6xl">
+            {slides[i]?.pre} <span className="text-primary">{slides[i]?.hl}</span>
+          </h1>
+          <p className="mt-4 text-muted-foreground md:text-lg">{slides[i]?.text}</p>
+          <a href={`https://wa.me/${site.whatsapp}`} className="mt-6 inline-block rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground hover:opacity-90">{slides[i]?.cta}</a>
+        </div>
+        <div className="absolute bottom-8 flex gap-3">
+          {slides.map((_, k) => (
+            <button key={k} onClick={() => setI(k)} aria-label={`شريحة ${k + 1}`} className={`h-10 w-10 rounded-full border text-xs transition ${k === i ? "border-primary text-primary" : "border-border text-foreground"}`}>
+              0{k + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TypeList({ title, hl, items }: { title: string; hl: string; items: string[] }) {
+  return (
+    <div className="rounded-sm border border-border bg-card p-6">
+      <h3 className="mb-4 text-xl font-black">{title} <span className="text-primary">{hl}</span></h3>
+      <ul className="grid grid-cols-2 gap-3">
+        {items.map((t) => (
+          <li key={t}>
+            <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + t)}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />{t}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <section className="mx-auto max-w-6xl px-4 py-20">
+        <SectionTitle a="اعمالنا" b="الرئيسية" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {mainWorks.map((w) => (
+            <a key={w.title} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm">
+              <img src={w.img} alt={w.title} loading="lazy" width={1024} height={1024} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-card-overlay" />
+              <div className="absolute bottom-0 right-0 p-5">
+                <h3 className="text-2xl font-black">{w.title}</h3>
+                <span className="mt-1 block h-0.5 w-8 bg-primary transition-all group-hover:w-16" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className="bg-card/40 py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <SectionTitle a="اعمال" b="متنوعة" />
+          <div className="grid gap-6 md:grid-cols-3">
+            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} />
+            <TypeList title="اعمال" hl="السواتر" items={screenTypes} />
+            <TypeList title="اعمال" hl="اخرى" items={otherTypes} />
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-20 text-center">
+        <h2 className="text-3xl font-black md:text-4xl">تبي <span className="text-primary">عرض سعر</span> مجاني؟</h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">تواصل معنا الآن ونزورك للمعاينة وأخذ المقاسات بدون أي تكلفة.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <a href={`https://wa.me/${site.whatsapp}`} className="rounded-sm bg-whatsapp px-6 py-3 font-bold text-primary-foreground">مراسلتنا واتساب</a>
+          <a href={`tel:${site.phone}`} className="rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground">اتصل بنا</a>
+        </div>
+      </section>
+    </main>
   );
 }
