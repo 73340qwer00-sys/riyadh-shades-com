@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { businessStructuredData, pageHead } from "@/lib/seo";
@@ -89,6 +90,9 @@ function Gallery() {
             {c}
           </button>
         ))}
+      </div>
+      <div className="mb-8 text-center">
+        <Button asChild variant="outline"><Link to="/sandwich-panel-riyadh">خدمة سندويتش بنل في الرياض</Link></Button>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((w, k) => (

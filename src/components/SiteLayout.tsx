@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 
 const nav = [
   { to: "/", label: "الرئيسية" },
+  { to: "/sandwich-panel-riyadh", label: "سندويتش بنل" },
   { to: "/about", label: "من نحن؟" },
 ] as const;
 
@@ -50,6 +51,7 @@ export function SiteFooter() {
           <h4 className="font-bold">روابط</h4>
           <div className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
             <Link to="/" className="hover:text-primary">الرئيسية</Link>
+            <Link to="/sandwich-panel-riyadh" className="hover:text-primary">سندويتش بنل في الرياض</Link>
             <Link to="/about" className="hover:text-primary">من نحن؟</Link>
           </div>
         </div>

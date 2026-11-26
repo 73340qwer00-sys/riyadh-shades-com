@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Add an independent sandwich panel service page with uses, benefits, Riyadh service areas, and WhatsApp quote link; verify navigation
+
 - [x] Improve page search metadata, sitemap, and structured business data; verify both pages
 - [x] Add uploaded work photos to their gallery categories (سندويتش بنل، سواتر، مظلات سيارات، هناجر، برجولات)
 - [x] Remove temporary placeholder photos from the gallery
