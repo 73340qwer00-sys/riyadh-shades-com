@@ -4,4 +4,10 @@ export const site = {
   phone: "0546628580",
   whatsapp: "966546628580",
   city: "الرياض",
+  url: "https://riyadhawnings.app",
+  address: {
+    streetAddress: "الصناعيه القديم",
+    postalCode: "14334",
+    addressCountry: "SA",
+  },
 };

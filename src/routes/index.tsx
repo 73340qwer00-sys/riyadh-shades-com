@@ -1,17 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
+import { businessStructuredData, pageHead } from "@/lib/seo";
 import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes } from "@/lib/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: `${site.name} | مظلات وسواتر وبرجولات في الرياض` },
-      { name: "description", content: "تركيب جميع أنواع المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في الرياض بأفضل الأسعار." },
-      { property: "og:title", content: `${site.name} | مظلات وسواتر في الرياض` },
-      { property: "og:description", content: "تركيب مظلات وسواتر وبرجولات وبيوت شعر وهناجر بجودة عالية." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+    ...pageHead(
+      "/",
+      `${site.name} | تركيب مظلات سيارات وسواتر`,
+      `تركيب مظلات سيارات وسواتر حديد وبرجولات وسندويتش بنل وهناجر في ${site.city}. شاهد صور أعمالنا وتواصل لطلب عرض سعر على ${site.phone}.`,
+    ),
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(businessStructuredData()) },
     ],
   }),
   component: Index,

@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { site } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 import pergola from "@/assets/pergola.jpg";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: `من نحن | ${site.name}` },
-      { name: "description", content: "تعرف على خبرتنا في تركيب المظلات والسواتر والبرجولات وبيوت الشعر في الرياض." },
-      { property: "og:title", content: `من نحن | ${site.name}` },
-      { property: "og:description", content: "خبرة طويلة في تركيب المظلات والسواتر في الرياض." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead(
+    "/about",
+    `من نحن | ${site.name}`,
+    `تعرّف على ${site.name} وخدمات تصميم وتركيب المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في ${site.city}. تواصل معنا على ${site.phone}.`,
+  ),
   component: About,
 });
 
