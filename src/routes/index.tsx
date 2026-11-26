@@ -8,8 +8,8 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
       "/",
-      `${site.name} | تركيب مظلات سيارات وسواتر`,
-      `تركيب مظلات سيارات وسواتر حديد وبرجولات وسندويتش بنل وهناجر في ${site.city}. شاهد صور أعمالنا وتواصل لطلب عرض سعر على ${site.phone}.`,
+      `${site.name} | سندويتش بنل في ${site.city}`,
+      `تركيب سندويتش بنل في ${site.city} للغرف والأسقف وتقفيل الممرات، مع خدمات المظلات والسواتر والبرجولات والهناجر. شاهد صور أعمالنا واطلب عرض سعر على ${site.phone}.`,
     ),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(businessStructuredData()) },
