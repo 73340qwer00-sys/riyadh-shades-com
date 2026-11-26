@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as SandwichPanelRiyadhRouteImport } from './routes/sandwich-panel-riyadh'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SandwichPanelRiyadhRoute = SandwichPanelRiyadhRouteImport.update({
+  id: '/sandwich-panel-riyadh',
+  path: '/sandwich-panel-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths: '/' | '/about' | '/sandwich-panel-riyadh'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to: '/' | '/about' | '/sandwich-panel-riyadh'
+  id: '__root__' | '/' | '/about' | '/sandwich-panel-riyadh'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  SandwichPanelRiyadhRoute: typeof SandwichPanelRiyadhRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sandwich-panel-riyadh': {
+      id: '/sandwich-panel-riyadh'
+      path: '/sandwich-panel-riyadh'
+      fullPath: '/sandwich-panel-riyadh'
+      preLoaderRoute: typeof SandwichPanelRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  SandwichPanelRiyadhRoute: SandwichPanelRiyadhRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
