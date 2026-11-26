@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
     ...pageHead(
       "/",
       `${site.name} | سندويتش بنل في ${site.city}`,
-      `تركيب سندويتش بنل في ${site.city} للغرف والأسقف وتقفيل الممرات، مع خدمات المظلات والسواتر والبرجولات والهناجر. شاهد صور أعمالنا واطلب عرض سعر على ${site.phone}.`,
+      `توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات في ${site.city}. اتصل على ${site.phone} لطلب عرض سعر.`,
     ),
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(businessStructuredData()) },

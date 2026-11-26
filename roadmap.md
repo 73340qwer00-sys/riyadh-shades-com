@@ -7,3 +7,4 @@
 - [x] Remove temporary placeholder photos from the gallery
 - [ ] Get real photos for مظلات and بيوت شعر, then re-add those tabs
 - [ ] Replace temporary hero slider photos with real work photos
+- [ ] Set homepage search description to: توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات
