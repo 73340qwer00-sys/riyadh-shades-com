@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
       "/",
-      `${site.name} | سندويتش بنل في ${site.city}`,
+      site.searchTitle,
       `توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات في ${site.city}. اتصل على ${site.phone} لطلب عرض سعر.`,
     ),
     scripts: [
