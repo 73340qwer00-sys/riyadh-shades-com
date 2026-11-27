@@ -9,3 +9,5 @@
 - [ ] Replace temporary hero slider photos with real work photos
 - [x] Set homepage search description to: توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات
 - [x] Set homepage search title to the user's requested sandwich panel wording without changing the business identity
+- [x] Add a top announcement strip (خط عرض) carrying the business name instead of the sandwich panel wording
+- [x] Change the bold header name to «مضلات سواتر الرياض»

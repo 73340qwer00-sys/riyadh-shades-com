@@ -9,6 +9,32 @@ const nav = [
   { to: "/about", label: "من نحن؟" },
 ] as const;
 
+export function SiteBanner() {
+  const items = [site.name, ...site.banner.services, `اتصل ${site.phone}`];
+  return (
+    <div className="overflow-hidden border-b border-border bg-secondary">
+      <div className="flex w-max animate-marquee">
+        <BannerItems />
+        <BannerItems ariaHidden />
+      </div>
+    </div>
+  );
+}
+
+function BannerItems({ ariaHidden }: { ariaHidden?: boolean }) {
+  const items = [site.name, ...site.banner.services, `اتصل ${site.phone}`];
+  return (
+    <div aria-hidden={ariaHidden} className="flex shrink-0 items-center gap-6 px-3 py-2 text-sm font-bold">
+      {items.map((t) => (
+        <span key={t} className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+          <span className="h-1.5 w-1.5 rotate-45 bg-primary" aria-hidden="true" />
+          <span className={t === site.name ? "text-primary" : undefined}>{t}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (

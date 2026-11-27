@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { businessStructuredData } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 describe("Structured business identity", () => {
+  it("shows the business name, not the service wording, in the bold header text", () => {
+    expect(`${site.brand.bold} ${site.brand.accent}`).toBe(site.name);
+  });
+
   it("identifies the user's confirmed workshop rather than the deleted duplicates", () => {
     expect(businessStructuredData().address).toMatchObject({
       streetAddress: "الصناعيه القديم",
