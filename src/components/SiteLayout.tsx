@@ -14,9 +14,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link to="/" className="flex min-w-0 items-center gap-2 text-lg font-black md:text-xl">
+        <Link to="/" className="flex min-w-0 items-center gap-2 text-sm font-black leading-tight md:text-xl">
           <img src={logo.url} alt="شعار مضلات سواتر الرياض" width={44} height={44} className="h-11 w-11 shrink-0 rounded-md" />
-          <span className="truncate">          {site.name.split(" ")[0]} <span className="text-primary">{site.name.split(" ").slice(1).join(" ")}</span></span>
+          <span>{site.brand.bold} <span className="text-primary">{site.brand.accent}</span></span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {nav.map((n) => (
