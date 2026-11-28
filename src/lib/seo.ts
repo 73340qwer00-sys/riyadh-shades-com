@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-export function pageHead(path: "/" | "/about" | "/sandwich-panel-riyadh", title: string, description: string) {
+export function pageHead(path: "/" | "/about" | "/sandwich-panel-riyadh" | "/campaign-keywords", title: string, description: string) {
   const url = `${site.url}${path === "/" ? "/" : path}`;
   return {
     meta: [

@@ -7,6 +7,7 @@ const nav = [
   { to: "/", label: "الرئيسية" },
   { to: "/sandwich-panel-riyadh", label: "سندويتش بنل" },
   { to: "/about", label: "من نحن؟" },
+  { to: "/campaign-keywords", label: "كلمات الحملة" },
 ] as const;
 
 export function SiteBanner() {
@@ -81,6 +82,7 @@ export function SiteFooter() {
             <Link to="/" className="hover:text-primary">الرئيسية</Link>
             <Link to="/sandwich-panel-riyadh" className="hover:text-primary">سندويتش بنل في الرياض</Link>
             <Link to="/about" className="hover:text-primary">من نحن؟</Link>
+            <Link to="/campaign-keywords" className="hover:text-primary">كلمات الحملة</Link>
           </div>
         </div>
         <div>

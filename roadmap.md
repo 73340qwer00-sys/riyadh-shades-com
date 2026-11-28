@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [ ] Add a dated campaign keyword page with status, match type, search and service filters; verify mobile and desktop
+
 - [x] Add an independent sandwich panel service page with uses, benefits, Riyadh service areas, and WhatsApp quote link; verify navigation
 
 - [x] Improve page search metadata, sitemap, and structured business data; verify both pages

@@ -34,3 +34,4 @@ use the editor.
 - Keep the homepage search title separate from the business name in src/lib/site.ts so search wording can change without changing the confirmed business identity.
 - Maintain public/sitemap.xml for every public content route without synthetic lastmod dates; update its URLs when public routes or the primary domain change.
 - Independent service pages use named leaf routes and consume service content from src/lib/services.ts so navigation and SEO describe the same service.
+- Campaign keyword views consume a dated snapshot and shared filtering helpers from src/lib/campaign-keywords.ts; never imply automatic Ads synchronization or infer delivery from enabled status alone.

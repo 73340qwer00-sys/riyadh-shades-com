@@ -63,6 +63,8 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-whatsapp: var(--whatsapp);
+  --color-success: var(--success);
+  --color-caution: var(--caution);
   --font-sans: "Tajawal", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -96,6 +98,8 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.56 0.22 27);
   --whatsapp: oklch(0.68 0.17 150);
+  --success: oklch(0.8 0.14 155);
+  --caution: oklch(0.83 0.14 85);
   --overlay: linear-gradient(to left, oklch(0.12 0.004 30 / 0.85), oklch(0.12 0.004 30 / 0.25));
   --card-overlay: linear-gradient(to top, oklch(0.1 0.004 30 / 0.92), transparent 60%);
 }
