@@ -35,3 +35,5 @@ use the editor.
 - Maintain public/sitemap.xml for every public content route without synthetic lastmod dates; update its URLs when public routes or the primary domain change.
 - Independent service pages use named leaf routes and consume service content from src/lib/services.ts so navigation and SEO describe the same service.
 - Campaign keyword views consume a dated snapshot and shared filtering helpers from src/lib/campaign-keywords.ts; never imply automatic Ads synchronization or infer delivery from enabled status alone.
+- Google Ads uses one verified destination in src/lib/google-ads.ts; initialize consent defaults in the root head and gate loading through src/lib/consent.ts to block regional, unresolved and opted-out traffic before transmission.
+- The privacy page owns advertising withdrawal; disable the Google destination before consent updates and preserve other purposes so a refusal cannot enable cookieless advertising measurement.

@@ -83,6 +83,7 @@ export function SiteFooter() {
             <Link to="/sandwich-panel-riyadh" className="hover:text-primary">سندويتش بنل في الرياض</Link>
             <Link to="/about" className="hover:text-primary">من نحن؟</Link>
             <Link to="/campaign-keywords" className="hover:text-primary">كلمات الحملة</Link>
+            <Link to="/privacy" className="hover:text-primary">الخصوصية وخيارات التتبع</Link>
           </div>
         </div>
         <div>

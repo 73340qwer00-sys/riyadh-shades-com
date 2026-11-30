@@ -1,5 +1,8 @@
 # Task roadmap
 
+- [x] Install verified Google Ads base tag with regional blocking and privacy withdrawal; verify permitted and blocked browser paths
+- [ ] Publish tag changes and verify Google detection on the public domain (requires publication)
+
 - [ ] Add a dated campaign keyword page with status, match type, search and service filters; verify mobile and desktop
 
 - [x] Add an independent sandwich panel service page with uses, benefits, Riyadh service areas, and WhatsApp quote link; verify navigation

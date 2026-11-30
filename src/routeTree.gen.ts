@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CampaignKeywordsRouteImport } from './routes/campaign-keywords'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SandwichPanelRiyadhRouteImport } from './routes/sandwich-panel-riyadh'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const CampaignKeywordsRoute = CampaignKeywordsRouteImport.update({
   path: '/campaign-keywords',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandwichPanelRiyadhRoute = SandwichPanelRiyadhRouteImport.update({
   id: '/sandwich-panel-riyadh',
   path: '/sandwich-panel-riyadh',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRoutesById {
@@ -52,18 +60,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/campaign-keywords' | '/sandwich-panel-riyadh'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/campaign-keywords'
+    | '/privacy'
+    | '/sandwich-panel-riyadh'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/campaign-keywords' | '/sandwich-panel-riyadh'
+  to:
+    | '/'
+    | '/about'
+    | '/campaign-keywords'
+    | '/privacy'
+    | '/sandwich-panel-riyadh'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/campaign-keywords'
+    | '/privacy'
     | '/sandwich-panel-riyadh'
   fileRoutesById: FileRoutesById
 }
@@ -71,6 +91,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CampaignKeywordsRoute: typeof CampaignKeywordsRoute
+  PrivacyRoute: typeof PrivacyRoute
   SandwichPanelRiyadhRoute: typeof SandwichPanelRiyadhRoute
 }
 
@@ -97,6 +118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampaignKeywordsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandwich-panel-riyadh': {
       id: '/sandwich-panel-riyadh'
       path: '/sandwich-panel-riyadh'
@@ -111,6 +139,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CampaignKeywordsRoute: CampaignKeywordsRoute,
+  PrivacyRoute: PrivacyRoute,
   SandwichPanelRiyadhRoute: SandwichPanelRiyadhRoute,
 }
 export const routeTree = rootRouteImport
