@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Site branding (name, phone, city) lives in src/lib/site.ts and service content in src/lib/services.ts; edit there, not in pages.
+- Keep section and service-use photo mappings in src/lib/services.ts alongside their content so pages reuse the existing gallery assets consistently.
 - Keep public URL and confirmed address in src/lib/site.ts; src/lib/seo.ts supplies leaf metadata and homepage LocalBusiness data to avoid conflicting identities and duplicate canonicals.
 - Keep the homepage search title separate from the business name in src/lib/site.ts so search wording can change without changing the confirmed business identity.
 - Maintain public/sitemap.xml for every public content route without synthetic lastmod dates; update its URLs when public routes or the primary domain change.

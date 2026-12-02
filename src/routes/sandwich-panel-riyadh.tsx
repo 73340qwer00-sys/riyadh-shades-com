@@ -39,6 +39,7 @@ function SandwichPanelPage() {
         <h2 className="text-3xl font-black">استخدامات <span className="text-primary">السندويتش بنل</span></h2>
         <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {service.uses.map((item, index) => <article key={item.title} className="border-t border-border pt-5">
+            <img src={item.img} alt={item.title} width={800} height={600} loading="lazy" className="mb-5 aspect-[4/3] w-full rounded-sm object-cover" />
             <span className="text-sm font-bold text-primary">0{index + 1}</span>
             <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { businessStructuredData, pageHead } from "@/lib/seo";
-import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes } from "@/lib/services";
+import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes, serviceSectionPhotos } from "@/lib/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,9 +61,11 @@ function Hero() {
   );
 }
 
-function TypeList({ title, hl, items }: { title: string; hl: string; items: string[] }) {
+function TypeList({ title, hl, items, photo }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string } }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6">
+    <div className="overflow-hidden rounded-sm border border-border bg-card">
+      <img src={photo.img} alt={photo.alt} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <div className="p-6">
       <h3 className="mb-4 text-xl font-black">{title} <span className="text-primary">{hl}</span></h3>
       <ul className="grid grid-cols-2 gap-3">
         {items.map((t) => (
@@ -74,6 +76,7 @@ function TypeList({ title, hl, items }: { title: string; hl: string; items: stri
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }
@@ -119,9 +122,9 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle a="اعمال" b="متنوعة" />
           <div className="grid gap-6 md:grid-cols-3">
-            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} />
-            <TypeList title="اعمال" hl="السواتر" items={screenTypes} />
-            <TypeList title="اعمال" hl="اخرى" items={otherTypes} />
+            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} />
+            <TypeList title="اعمال" hl="السواتر" items={screenTypes} photo={serviceSectionPhotos.screens} />
+            <TypeList title="اعمال" hl="اخرى" items={otherTypes} photo={serviceSectionPhotos.other} />
           </div>
         </div>
       </section>
