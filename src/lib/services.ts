@@ -30,6 +30,10 @@ import lexan2 from "@/assets/lexan-shade-2.jpg.asset.json";
 import lexan3 from "@/assets/lexan-shade-3.jpg.asset.json";
 import lexan4 from "@/assets/lexan-shade-4.jpg.asset.json";
 import lexan5 from "@/assets/lexan-shade-5.jpg.asset.json";
+import school1 from "@/assets/school-shade-1.jpg.asset.json";
+import school2 from "@/assets/school-shade-2.jpg.asset.json";
+import school3 from "@/assets/school-shade-3.jpg.asset.json";
+import school4 from "@/assets/school-shade-4.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -79,10 +83,14 @@ export const sandwichPanelService = {
 };
 
 // معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
-export const galleryCategories = ["مظلات سيارات", "مظلات لكسان", "سواتر", "برجولات", "هناجر", "سندويتش بنل"] as const;
+export const galleryCategories = ["مظلات سيارات", "مظلات لكسان", "مظلات مدارس", "سواتر", "برجولات", "هناجر", "سندويتش بنل"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
+  { category: "مظلات مدارس", title: "مظلة للساحة الداخلية للمدرسة", img: school1.url },
+  { category: "مظلات مدارس", title: "مظلة مقوسة للملعب المدرسي", img: school2.url },
+  { category: "مظلات مدارس", title: "تغطية ساحة مدرسة بهيكل حديد", img: school3.url },
+  { category: "مظلات مدارس", title: "مظلات هرمية لساحة المدرسة", img: school4.url },
   { category: "مظلات لكسان", title: "مظلة لكسان مقوسة للممر", img: lexan1.url },
   { category: "مظلات لكسان", title: "مظلة لكسان بهيكل حديد للممر", img: lexan2.url },
   { category: "مظلات لكسان", title: "مظلة لكسان للمساحة الجانبية", img: lexan3.url },

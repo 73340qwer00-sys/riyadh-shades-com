@@ -61,17 +61,19 @@ function Hero() {
   );
 }
 
-function TypeList({ title, hl, items, photo, onSelectLexan }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string }; onSelectLexan?: () => void }) {
+function TypeList({ title, hl, items, photo, onSelectGallery }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string }; onSelectGallery?: (category: GalleryCategory) => void }) {
   return (
     <div className="overflow-hidden rounded-sm border border-border bg-card">
       <img src={photo.img} alt={photo.alt} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
       <div className="p-6">
       <h3 className="mb-4 text-xl font-black">{title} <span className="text-primary">{hl}</span></h3>
       <ul className="grid grid-cols-2 gap-3">
-        {items.map((t) => (
+        {items.map((t) => {
+          const category = galleryCategories.find((category) => category === t);
+          return (
           <li key={t}>
-            {t === "مظلات لكسان" && onSelectLexan ? (
-              <Button variant="link" onClick={onSelectLexan} className="h-auto justify-start whitespace-normal p-0 text-sm font-normal text-muted-foreground hover:text-primary">
+            {category && onSelectGallery && (category === "مظلات لكسان" || category === "مظلات مدارس") ? (
+              <Button variant="link" onClick={() => onSelectGallery(category)} className="h-auto justify-start whitespace-normal p-0 text-sm font-normal text-muted-foreground hover:text-primary">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{t}
               </Button>
             ) : (
@@ -80,7 +82,8 @@ function TypeList({ title, hl, items, photo, onSelectLexan }: { title: string; h
             </a>
             )}
           </li>
-        ))}
+          );
+        })}
       </ul>
       </div>
     </div>
@@ -105,7 +108,7 @@ function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((w, k) => (
           <a key={w.title + k} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-card">
-            <img src={w.img} alt={w.title} loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${w.category === "مظلات لكسان" ? "object-contain" : "object-cover"}`} />
+            <img src={w.img} alt={w.title} loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${w.category === "مظلات لكسان" || w.category === "مظلات مدارس" ? "object-contain" : "object-cover"}`} />
             <div className="absolute inset-0 bg-card-overlay" />
             <div className="absolute bottom-0 right-0 p-5">
               <span className="text-xs text-primary">{w.category}</span>
@@ -120,8 +123,8 @@ function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (
 
 function Index() {
   const [cat, setCat] = useState<GalleryCategory | "الكل">("الكل");
-  function showLexan() {
-    setCat("مظلات لكسان");
+  function showGallery(category: GalleryCategory) {
+    setCat(category);
     document.getElementById("gallery")?.scrollIntoView({ behavior: "instant", block: "start" });
   }
   return (
@@ -132,7 +135,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle a="اعمال" b="متنوعة" />
           <div className="grid gap-6 md:grid-cols-3">
-            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} onSelectLexan={showLexan} />
+            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} onSelectGallery={showGallery} />
             <TypeList title="اعمال" hl="السواتر" items={screenTypes} photo={serviceSectionPhotos.screens} />
             <TypeList title="اعمال" hl="اخرى" items={otherTypes} photo={serviceSectionPhotos.other} />
           </div>
