@@ -25,6 +25,11 @@ import pgLouver from "@/assets/pergola-b8d9283e263f6aff6f58deb77659afd3.jpg.asse
 import pgWoodWall from "@/assets/pergola-40f5009c9ff3c7eb74f5881e634aeb76_1.jpg.asset.json";
 import pgFirepit from "@/assets/pergola-9d9e2db398e14fcc6fd67133e0b28386.jpg.asset.json";
 import pgCantilever from "@/assets/pergola-5816c8dc0906adf7fbfa244fce038343.jpg.asset.json";
+import lexan1 from "@/assets/lexan-shade-1.jpg.asset.json";
+import lexan2 from "@/assets/lexan-shade-2.jpg.asset.json";
+import lexan3 from "@/assets/lexan-shade-3.jpg.asset.json";
+import lexan4 from "@/assets/lexan-shade-4.jpg.asset.json";
+import lexan5 from "@/assets/lexan-shade-5.jpg.asset.json";
 
 export const slides = [
   { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
@@ -74,10 +79,15 @@ export const sandwichPanelService = {
 };
 
 // معرض الأعمال مرتب حسب النوع — استبدل الصور هنا بصور الأعمال الحقيقية
-export const galleryCategories = ["مظلات سيارات", "سواتر", "برجولات", "هناجر", "سندويتش بنل"] as const;
+export const galleryCategories = ["مظلات سيارات", "مظلات لكسان", "سواتر", "برجولات", "هناجر", "سندويتش بنل"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { category: GalleryCategory; title: string; img: string }[] = [
+  { category: "مظلات لكسان", title: "مظلة لكسان مقوسة للممر", img: lexan1.url },
+  { category: "مظلات لكسان", title: "مظلة لكسان بهيكل حديد للممر", img: lexan2.url },
+  { category: "مظلات لكسان", title: "مظلة لكسان للمساحة الجانبية", img: lexan3.url },
+  { category: "مظلات لكسان", title: "مظلة لكسان مقوسة للحوش", img: lexan4.url },
+  { category: "مظلات لكسان", title: "مظلة لكسان للحوش بإطار مزخرف", img: lexan5.url },
   { category: "مظلات سيارات", title: "مظلة سيارات قماش بيج", img: csBeige.url },
   { category: "مظلات سيارات", title: "مظلة سيارات مقوسة زرقاء", img: csBlue.url },
   { category: "مظلات سيارات", title: "مظلة سيارات كابولي", img: csCant.url },

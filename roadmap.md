@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Add the five uploaded Lexan shade photos and connect the service entry to its gallery category; verify mobile and desktop
+
 - [x] Add suitable photos to the homepage service cards and sandwich panel use sections; verify all gallery photos load on mobile and desktop
 
 - [x] Install verified Google Ads base tag with regional blocking and privacy withdrawal; verify permitted and blocked browser paths

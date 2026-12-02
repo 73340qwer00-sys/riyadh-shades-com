@@ -61,7 +61,7 @@ function Hero() {
   );
 }
 
-function TypeList({ title, hl, items, photo }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string } }) {
+function TypeList({ title, hl, items, photo, onSelectLexan }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string }; onSelectLexan?: () => void }) {
   return (
     <div className="overflow-hidden rounded-sm border border-border bg-card">
       <img src={photo.img} alt={photo.alt} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
@@ -70,9 +70,15 @@ function TypeList({ title, hl, items, photo }: { title: string; hl: string; item
       <ul className="grid grid-cols-2 gap-3">
         {items.map((t) => (
           <li key={t}>
+            {t === "مظلات لكسان" && onSelectLexan ? (
+              <Button variant="link" onClick={onSelectLexan} className="h-auto justify-start whitespace-normal p-0 text-sm font-normal text-muted-foreground hover:text-primary">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{t}
+              </Button>
+            ) : (
             <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + t)}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />{t}
             </a>
+            )}
           </li>
         ))}
       </ul>
@@ -81,17 +87,16 @@ function TypeList({ title, hl, items, photo }: { title: string; hl: string; item
   );
 }
 
-function Gallery() {
-  const [cat, setCat] = useState<GalleryCategory | "الكل">("الكل");
+function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (category: GalleryCategory | "الكل") => void }) {
   const items = cat === "الكل" ? gallery : gallery.filter((g) => g.category === cat);
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20">
+    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20">
       <SectionTitle a="معرض" b="أعمالنا" />
       <div className="mb-8 flex flex-wrap justify-center gap-2">
         {(["الكل", ...galleryCategories] as const).map((c) => (
-          <button key={c} onClick={() => setCat(c)} className={`rounded-sm border px-4 py-2 text-sm font-bold transition ${cat === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-primary"}`}>
+          <Button key={c} variant="outline" aria-pressed={cat === c} onClick={() => setCat(c)} className={`rounded-sm border px-4 py-2 text-sm font-bold transition ${cat === c ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border text-muted-foreground hover:text-primary"}`}>
             {c}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="mb-8 text-center">
@@ -99,8 +104,8 @@ function Gallery() {
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((w, k) => (
-          <a key={w.title + k} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm">
-            <img src={w.img} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          <a key={w.title + k} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-card">
+            <img src={w.img} alt={w.title} loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${w.category === "مظلات لكسان" ? "object-contain" : "object-cover"}`} />
             <div className="absolute inset-0 bg-card-overlay" />
             <div className="absolute bottom-0 right-0 p-5">
               <span className="text-xs text-primary">{w.category}</span>
@@ -114,15 +119,20 @@ function Gallery() {
 }
 
 function Index() {
+  const [cat, setCat] = useState<GalleryCategory | "الكل">("الكل");
+  function showLexan() {
+    setCat("مظلات لكسان");
+    document.getElementById("gallery")?.scrollIntoView({ behavior: "instant", block: "start" });
+  }
   return (
     <main>
       <Hero />
-      <Gallery />
+      <Gallery cat={cat} setCat={setCat} />
       <section className="bg-card/40 py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle a="اعمال" b="متنوعة" />
           <div className="grid gap-6 md:grid-cols-3">
-            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} />
+            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} onSelectLexan={showLexan} />
             <TypeList title="اعمال" hl="السواتر" items={screenTypes} photo={serviceSectionPhotos.screens} />
             <TypeList title="اعمال" hl="اخرى" items={otherTypes} photo={serviceSectionPhotos.other} />
           </div>
