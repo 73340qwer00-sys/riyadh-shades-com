@@ -41,3 +41,5 @@ use the editor.
 - The privacy page owns advertising withdrawal; disable the Google destination before consent updates and preserve other purposes so a refusal cannot enable cookieless advertising measurement.
 
 - Keep per-photo descriptions, materials, and uses in the shared gallery entries so captions remain tied to the matching image; do not infer certifications or warranty terms from photos.
+
+- Reference-style presentation uses global light-theme brand tokens and shared SiteLayout; homepage service tiles and slideshow reuse shared service photo mappings to avoid divergent galleries.

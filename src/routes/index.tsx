@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Phone, MessageCircle, Ruler, Headphones, ShieldCheck, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { businessStructuredData, pageHead } from "@/lib/seo";
-import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes, serviceSectionPhotos } from "@/lib/services";
+import { slides, gallery, galleryCategories, type GalleryCategory, shadeTypes, screenTypes, otherTypes, serviceSectionPhotos, featuredServices } from "@/lib/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,48 +23,68 @@ export const Route = createFileRoute("/")({
 function SectionTitle({ a, b }: { a: string; b: string }) {
   return (
     <div className="mb-10 text-center">
-      <h2 className="text-3xl font-black md:text-4xl">{a} <span className="text-primary">{b}</span></h2>
-      <span className="mx-auto mt-4 block h-0.5 w-10 bg-primary" />
+      <h2 className="text-3xl font-black text-primary md:text-4xl">{a} <span className="text-primary">{b}</span></h2>
+      <span className="mx-auto mt-4 block h-0.5 w-10 bg-gold" />
     </div>
   );
 }
 
 function Hero() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 5000);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((x) => (x + 1) % slides.length), 6500);
     return () => clearInterval(t);
-  }, []);
+  }, [paused]);
+  const slide = slides[i];
   return (
-    <section className="relative h-[80vh] min-h-[480px] overflow-hidden">
-      {slides.map((s, k) => (
-        <img key={k} src={s.img} alt={s.hl} width={1600} height={912} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} />
-      ))}
+    <section aria-label="خدماتنا" className="hero-frame relative overflow-hidden" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
+      {slides.map((s, k) => <img key={s.hl} src={s.img} alt={s.hl} width={1600} height={900} fetchPriority={k === 0 ? "high" : "auto"} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} />)}
       <div className="absolute inset-0 bg-overlay" />
-      <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-4">
-        <div key={i} className="max-w-xl animate-fade-up">
-          <p className="text-2xl font-bold md:text-4xl">نقوم بعمل جميع</p>
-          <h1 className="mt-2 text-4xl font-black leading-tight md:text-6xl">
-            {slides[i]?.pre} <span className="text-primary">{slides[i]?.hl}</span>
-          </h1>
-          <p className="mt-4 text-muted-foreground md:text-lg">{slides[i]?.text}</p>
-          <a href={`https://wa.me/${site.whatsapp}`} className="mt-6 inline-block rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground hover:opacity-90">{slides[i]?.cta}</a>
+      <div className="relative mx-auto flex h-full max-w-6xl items-center justify-end px-6 pb-16 md:px-10">
+        <div className="w-full max-w-lg text-right">
+          <p className="mb-3 flex items-center gap-2 text-sm font-bold text-gold"><span className="h-0.5 w-8 bg-gold" />توريد • تصميم • تركيب</p>
+          <h1 className="text-3xl font-black leading-snug text-hero-foreground md:text-5xl">{site.name}</h1>
+          <div key={i} className="animate-fade-up">
+            <h2 className="mt-4 text-2xl font-bold text-gold md:text-3xl">{slide?.hl}</h2>
+            <p className="mt-3 max-w-md text-base leading-8 text-hero-muted md:text-lg">{slide?.text}</p>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="bg-gold font-bold text-gold-foreground hover:bg-gold/90"><a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بطلب عرض سعر لـ " + (slide?.hl ?? "خدماتكم"))}`}><MessageCircle />طلب عرض سعر</a></Button>
+            <Button asChild size="lg" variant="outline" className="border-hero-foreground/60 bg-transparent text-hero-foreground hover:bg-hero-foreground hover:text-primary"><a href={`tel:${site.phone}`}><Phone />اتصل الآن</a></Button>
+          </div>
         </div>
-        <div className="absolute bottom-8 flex gap-3">
-          {slides.map((_, k) => (
-            <button key={k} onClick={() => setI(k)} aria-label={`شريحة ${k + 1}`} className={`h-10 w-10 rounded-full border text-xs transition ${k === i ? "border-primary text-primary" : "border-border text-foreground"}`}>
-              0{k + 1}
-            </button>
-          ))}
-        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-5 mx-auto flex max-w-6xl items-center justify-between px-6 md:px-10">
+        <div className="flex gap-2">{slides.map((s, k) => <Button key={s.hl} variant="ghost" size="icon" onClick={() => setI(k)} aria-label={`شريحة ${k + 1}`} aria-pressed={i === k} className="h-8 w-8 hover:bg-hero-foreground/10"><span className={`block h-1 transition-all ${i === k ? "w-7 bg-gold" : "w-3 bg-hero-foreground/60"}`} /></Button>)}</div>
+        <div className="flex gap-2"><Button variant="ghost" size="icon" aria-label="الشريحة السابقة" className="border border-hero-foreground/40 text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground" onClick={() => setI((i + slides.length - 1) % slides.length)}><ChevronRight /></Button><Button variant="ghost" size="icon" aria-label="الشريحة التالية" className="border border-hero-foreground/40 text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground" onClick={() => setI((i + 1) % slides.length)}><ChevronLeft /></Button></div>
       </div>
     </section>
   );
 }
 
+function Introduction() {
+  return <>
+    <section className="bg-feature-backdrop px-4 py-3">
+      <div className="mx-auto grid max-w-6xl gap-0 bg-primary text-primary-foreground md:grid-cols-3">
+        {[{ icon: ShieldCheck, title: "جودة في التنفيذ", text: "حلول تناسب طبيعة الموقع والاستخدام" }, { icon: Headphones, title: "اهتمام بعملائنا", text: "تواصل مباشر من المعاينة إلى التركيب" }, { icon: Ruler, title: "معاينة ورفع مقاسات", text: "عرض سعر حسب مساحة ومتطلبات مشروعك" }].map(({ icon: Icon, title, text }) => <div key={title} className="flex items-center gap-4 px-6 py-5 md:justify-center"><Icon className="size-8 shrink-0 text-gold" /><div><h2 className="text-base font-bold">{title}</h2><p className="mt-1 text-xs leading-6 text-primary-foreground/85">{text}</p></div></div>)}
+      </div>
+    </section>
+    <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:gap-14 md:py-20">
+      <div><p className="mb-3 text-sm font-bold text-primary">مظلات وسواتر وسندويتش بنل في {site.city}</p><h2 className="text-3xl font-black leading-relaxed text-primary">{site.name}</h2><span className="mt-3 block h-0.5 w-14 bg-gold" /><p className="mt-5 text-base leading-8 text-muted-foreground">{site.tagline}. ننفّذ المظلات للمواقف والساحات، والسواتر للأسوار والأحواش، والبرجولات للجلسات الخارجية، والهناجر للمستودعات.</p><p className="mt-3 text-base leading-8 text-muted-foreground">توريد وتركيب سندويتش بنل للغرف والملاحق والأسقف، بمقاسات وتشطيبات تتناسب مع متطلبات مشروعك.</p><div className="mt-6 flex flex-wrap items-center gap-5"><Button asChild><Link to="/about">تعرّف علينا<ArrowLeft /></Link></Button><span className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4 text-primary" />{site.city} — {site.address.streetAddress}</span></div></div>
+      <div className="relative pb-4 pl-4"><div className="absolute bottom-0 left-0 h-3/4 w-3/4 border-b-4 border-l-4 border-gold" aria-hidden="true" /><img src={serviceSectionPhotos.other.img} alt={serviceSectionPhotos.other.alt} width={800} height={600} loading="lazy" className="relative aspect-[4/3] w-full object-cover" /></div>
+    </section>
+  </>;
+}
+
+function Services({ onSelectGallery }: { onSelectGallery: (category: GalleryCategory) => void }) {
+  return <section id="services" className="scroll-mt-28 bg-secondary py-14 md:py-20"><div className="mx-auto max-w-6xl px-5"><SectionTitle a="خدماتنا" b="المميزة" /><p className="mx-auto -mt-5 mb-9 max-w-2xl text-center text-base leading-8 text-muted-foreground">المظلات والسواتر والبرجولات والهناجر والسندويتش بنل، حلول متنوعة للمنازل والمنشآت في الرياض.</p><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{featuredServices.map(service => <article key={service.category} className="group overflow-hidden rounded-md border border-border bg-card shadow-service"><button aria-label={`عرض أعمال ${service.category}`} className="block aspect-[4/3] w-full cursor-pointer overflow-hidden focus-visible:outline-2 focus-visible:outline-ring" onClick={() => onSelectGallery(service.category)}><img src={service.img} alt={service.title} width={800} height={600} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></button><div className="p-5 text-center"><h3 className="text-xl font-black text-primary">{service.title}</h3><span className="mx-auto mt-3 block h-0.5 w-8 bg-gold" /><Button variant="link" className="mt-3 font-bold" onClick={() => onSelectGallery(service.category)}>عرض الأعمال<ArrowLeft /></Button>{service.category === "سندويتش بنل" && <Button asChild variant="link" className="font-bold"><Link to="/sandwich-panel-riyadh">تفاصيل الخدمة</Link></Button>}</div></article>)}</div></div></section>;
+}
+
 function TypeList({ title, hl, items, photo, onSelectGallery }: { title: string; hl: string; items: string[]; photo: { img: string; alt: string }; onSelectGallery?: (category: GalleryCategory) => void }) {
   return (
-    <div className="overflow-hidden rounded-sm border border-border bg-card">
+    <div className="overflow-hidden rounded-md border border-border bg-card shadow-service">
       <img src={photo.img} alt={photo.alt} width={800} height={600} loading="lazy" className="aspect-[4/3] w-full object-cover" />
       <div className="p-6">
       <h3 className="mb-4 text-xl font-black">{title} <span className="text-primary">{hl}</span></h3>
@@ -93,7 +114,7 @@ function TypeList({ title, hl, items, photo, onSelectGallery }: { title: string;
 function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (category: GalleryCategory | "الكل") => void }) {
   const items = cat === "الكل" ? gallery : gallery.filter((g) => g.category === cat);
   return (
-    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20">
+    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-14 md:py-20">
       <SectionTitle a="معرض" b="أعمالنا" />
       <div className="mb-8 flex flex-wrap justify-center gap-2">
         {(["الكل", ...galleryCategories] as const).map((c) => (
@@ -107,7 +128,7 @@ function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((w, k) => (
-          <article key={w.title + k} className="flex min-w-0 flex-col overflow-hidden rounded-sm border border-border bg-card">
+          <article key={w.title + k} className="flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card shadow-service">
             <div className="aspect-[4/3] overflow-hidden">
               <img src={w.img} alt={w.title} width={800} height={600} loading="lazy" className={`h-full w-full ${w.category === "مظلات لكسان" || w.category === "مظلات مدارس" ? "object-contain" : "object-cover"}`} />
             </div>
@@ -139,23 +160,25 @@ function Index() {
   return (
     <main>
       <Hero />
+      <Introduction />
+      <Services onSelectGallery={showGallery} />
       <Gallery cat={cat} setCat={setCat} />
-      <section className="bg-card/40 py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <SectionTitle a="اعمال" b="متنوعة" />
+      <section className="bg-secondary py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle a="أعمال" b="متنوعة" />
           <div className="grid gap-6 md:grid-cols-3">
-            <TypeList title="اعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} onSelectGallery={showGallery} />
-            <TypeList title="اعمال" hl="السواتر" items={screenTypes} photo={serviceSectionPhotos.screens} />
-            <TypeList title="اعمال" hl="اخرى" items={otherTypes} photo={serviceSectionPhotos.other} />
+            <TypeList title="أعمال" hl="المظلات" items={shadeTypes} photo={serviceSectionPhotos.shades} onSelectGallery={showGallery} />
+            <TypeList title="أعمال" hl="السواتر" items={screenTypes} photo={serviceSectionPhotos.screens} onSelectGallery={showGallery} />
+            <TypeList title="أعمال" hl="أخرى" items={otherTypes} photo={serviceSectionPhotos.other} onSelectGallery={showGallery} />
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-20 text-center">
-        <h2 className="text-3xl font-black md:text-4xl">تبي <span className="text-primary">عرض سعر</span> مجاني؟</h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">تواصل معنا الآن ونزورك للمعاينة وأخذ المقاسات بدون أي تكلفة.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a href={`https://wa.me/${site.whatsapp}`} className="rounded-sm bg-whatsapp px-6 py-3 font-bold text-primary-foreground">مراسلتنا واتساب</a>
-          <a href={`tel:${site.phone}`} className="rounded-sm bg-primary px-6 py-3 font-bold text-primary-foreground">اتصل بنا</a>
+      <section className="bg-primary px-5 py-14 text-center text-primary-foreground">
+        <p className="mb-3 text-sm font-bold text-gold">خلّنا نبدأ مشروعك</p><h2 className="text-3xl font-black md:text-4xl">اطلب عرض سعر</h2>
+        <p className="mx-auto mt-4 max-w-xl leading-8 text-primary-foreground/85">تواصل معنا للمعاينة وأخذ المقاسات وتحديد التصميم المناسب لموقعك.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg" className="bg-gold font-bold text-gold-foreground hover:bg-gold/90"><a href={`https://wa.me/${site.whatsapp}`}><MessageCircle />مراسلتنا واتساب</a></Button>
+          <Button asChild size="lg" variant="outline" className="border-primary-foreground/60 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href={`tel:${site.phone}`}><Phone /><span dir="ltr">{site.phone}</span></a></Button>
         </div>
       </section>
     </main>

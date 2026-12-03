@@ -36,12 +36,22 @@ import school3 from "@/assets/school-shade-3.jpg.asset.json";
 import school4 from "@/assets/school-shade-4.jpg.asset.json";
 
 export const slides = [
-  { pre: "انواع", hl: "مظلات السيارات", text: "عالم من المظلات التي نقدمها للسيارات والمنازل والحدائق", cta: "عرض المظلات", img: carShade },
-  { pre: "انواع", hl: "بيوت الشعر", text: "بيوت شعر عربية ملكية وخيام للجلسات والراحة", cta: "عرض بيوت الشعر", img: tent },
-  { pre: "انواع", hl: "برجولات الحدائق", text: "تصاميم برجولات خشبية وحديدية عصرية لجلساتك الخارجية", cta: "عرض البرجولات", img: pergola },
-  { pre: "انواع", hl: "السواتر", text: "سواتر حديد وخشب وقماش لخصوصية كاملة لمنزلك", cta: "عرض السواتر", img: screens },
-  { pre: "انواع", hl: "هناجر الحديد", text: "هناجر ومستودعات للمخازن التجارية والحكومية", cta: "عرض الهناجر", img: hangar },
+  { pre: "توريد وتركيب", hl: "مظلات السيارات", text: "مظلات للمواقف والمداخل، بتصاميم تتناسب مع مساحة منزلك واحتياجك.", cta: "اطلب عرض سعر", img: csBeige.url },
+  { pre: "تصميم وتنفيذ", hl: "برجولات الحدائق", text: "برجولات حديد وتكسية خشبية لجلسات الحدائق والأحواش في الرياض.", cta: "اطلب عرض سعر", img: pgWoodWall.url },
+  { pre: "توريد وتركيب", hl: "السندويتش بنل", text: "غرف وملاحق وأسقف وتقفيل ممرات، حسب مقاسات الموقع وطبيعة الاستخدام.", cta: "اطلب عرض سعر", img: spRoom.url },
+  { pre: "تنفيذ وتركيب", hl: "السواتر", text: "سواتر للأسوار والأحواش والأسطح بتشطيبات تتناسب مع واجهة منزلك.", cta: "اطلب عرض سعر", img: scrCream.url },
+  { pre: "تنفيذ وتركيب", hl: "هناجر الحديد", text: "هياكل حديد وهناجر للمستودعات والمخازن حسب احتياجات المشروع.", cta: "اطلب عرض سعر", img: hgWide.url },
 ];
+
+export const featuredServices = [
+  { category: "مظلات سيارات", title: "تركيب مظلات سيارات", img: csBeige.url },
+  { category: "سواتر", title: "تركيب سواتر", img: scrCream.url },
+  { category: "سندويتش بنل", title: "تركيب سندويتش بنل", img: spRoom.url },
+  { category: "برجولات", title: "برجولات حدائق", img: pgWoodWall.url },
+  { category: "هناجر", title: "هناجر ومستودعات", img: hgWide.url },
+  { category: "مظلات لكسان", title: "مظلات لكسان", img: lexan1.url },
+  { category: "مظلات مدارس", title: "مظلات مدارس", img: school1.url },
+] satisfies { category: GalleryCategory; title: string; img: string }[];
 
 export const mainWorks = [
   { title: "مظلات", img: carShade },

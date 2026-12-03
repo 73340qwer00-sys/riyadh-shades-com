@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [ ] Match the approved reference website design while preserving business data, work-photo details and contact flows; verify desktop and mobile
+
 - [x] Add individual work details below every gallery image and verify category filtering on mobile and desktop
 
 - [x] Add four uploaded school shade photos and link the school shade entry to its gallery category; verify mobile and desktop
