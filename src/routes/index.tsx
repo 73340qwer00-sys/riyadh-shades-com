@@ -107,14 +107,23 @@ function Gallery({ cat, setCat }: { cat: GalleryCategory | "الكل"; setCat: (
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((w, k) => (
-          <a key={w.title + k} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title)}`} className="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-card">
-            <img src={w.img} alt={w.title} loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-110 ${w.category === "مظلات لكسان" || w.category === "مظلات مدارس" ? "object-contain" : "object-cover"}`} />
-            <div className="absolute inset-0 bg-card-overlay" />
-            <div className="absolute bottom-0 right-0 p-5">
-              <span className="text-xs text-primary">{w.category}</span>
-              <h3 className="text-2xl font-black">{w.title}</h3>
+          <article key={w.title + k} className="flex min-w-0 flex-col overflow-hidden rounded-sm border border-border bg-card">
+            <div className="aspect-[4/3] overflow-hidden">
+              <img src={w.img} alt={w.title} width={800} height={600} loading="lazy" className={`h-full w-full ${w.category === "مظلات لكسان" || w.category === "مظلات مدارس" ? "object-contain" : "object-cover"}`} />
             </div>
-          </a>
+            <div className="flex flex-1 flex-col p-5">
+              <span className="text-xs text-primary">{w.category}</span>
+              <h3 className="mt-2 text-xl font-black leading-relaxed">{w.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{w.description}</p>
+              <dl className="mb-5 mt-4 space-y-3 border-t border-border pt-4 text-sm leading-6">
+                <div><dt className="font-bold">الخامة</dt><dd className="text-muted-foreground">{w.material}</dd></div>
+                <div><dt className="font-bold">الاستخدام</dt><dd className="text-muted-foreground">{w.usage}</dd></div>
+              </dl>
+              <Button asChild variant="outline" className="mt-auto w-full whitespace-normal">
+                <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + w.title + " — " + w.usage)}`} aria-label={`استفسار واتساب عن ${w.title}`}>استفسار واتساب</a>
+              </Button>
+            </div>
+          </article>
         ))}
       </div>
     </section>

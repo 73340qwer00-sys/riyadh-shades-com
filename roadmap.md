@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Add individual work details below every gallery image and verify category filtering on mobile and desktop
+
 - [x] Add four uploaded school shade photos and link the school shade entry to its gallery category; verify mobile and desktop
 
 - [x] Add the five uploaded Lexan shade photos and connect the service entry to its gallery category; verify mobile and desktop
