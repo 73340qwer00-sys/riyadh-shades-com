@@ -1,28 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { site } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
-import pergola from "@/assets/pergola.jpg";
+import { serviceSectionPhotos } from "@/lib/services";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead(
-    "/about",
-    `من نحن | ${site.name}`,
-    `تعرّف على ${site.name} وخدمات تصميم وتركيب المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في ${site.city}. تواصل معنا على ${site.phone}.`,
-  ),
+  head: () =>
+    pageHead(
+      "/about",
+      `من نحن | ${site.name}`,
+      `تعرّف على ${site.name} وخدمات تصميم وتركيب المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في ${site.city}. تواصل معنا على ${site.phone}.`,
+    ),
   component: About,
 });
 
-const stats = [["+15", "سنة خبرة"], ["+2000", "مشروع منفذ"], ["10", "سنوات ضمان"]];
+const stats = [
+  ["معاينة", "ورفع مقاسات"],
+  ["تصميم", "حسب الموقع"],
+  ["توريد", "وتركيب"],
+];
 
 function About() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-16">
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div>
-          <h1 className="text-4xl font-black">من <span className="text-primary">نحن؟</span></h1>
+          <h1 className="text-4xl font-black">
+            من <span className="text-primary">نحن؟</span>
+          </h1>
           <span className="mt-4 block h-0.5 w-10 bg-primary" />
           <p className="mt-6 leading-loose text-muted-foreground">
-            {site.name} مؤسسة متخصصة في تصميم وتركيب جميع أنواع المظلات والسواتر والبرجولات وبيوت الشعر والهناجر في {site.city} وما حولها. نستخدم أفضل الخامات ونعمل بفريق فني محترف لنسلمك العمل في الوقت المحدد وبأعلى جودة.
+            {site.name} مؤسسة متخصصة في تصميم وتركيب جميع أنواع المظلات والسواتر والبرجولات وبيوت
+            الشعر والهناجر في {site.city} وما حولها. نستخدم أفضل الخامات ونعمل بفريق فني محترف
+            لنسلمك العمل في الوقت المحدد وبأعلى جودة.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-4">
             {stats.map(([n, l]) => (
@@ -33,7 +42,13 @@ function About() {
             ))}
           </div>
         </div>
-        <img src={pergola} alt="برجولة من أعمالنا" width={1600} height={912} className="rounded-sm" />
+        <img
+          src={serviceSectionPhotos.shades.img}
+          alt={serviceSectionPhotos.shades.alt}
+          width={1600}
+          height={912}
+          className="rounded-sm"
+        />
       </div>
     </main>
   );

@@ -43,3 +43,6 @@ use the editor.
 - Keep per-photo descriptions, materials, and uses in the shared gallery entries so captions remain tied to the matching image; do not infer certifications or warranty terms from photos.
 
 - Reference-style presentation uses global light-theme brand tokens and shared SiteLayout; homepage service tiles and slideshow reuse shared service photo mappings to avoid divergent galleries.
+
+- Service navigation and named service leaf pages consume servicePages in src/lib/services.ts; shared ServicePage and WorkPhotoCard keep content and per-photo details consistent.
+- Service illustration images stay separate from the uploaded-work gallery and are labeled as illustrative so they are not presented as completed business projects.

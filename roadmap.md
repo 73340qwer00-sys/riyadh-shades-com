@@ -1,6 +1,7 @@
 # Task roadmap
 
-- [ ] Match the approved reference website design while preserving business data, work-photo details and contact flows; verify desktop and mobile
+- [ ] Rebuild the reference-style header, slideshow, complete service navigation, introduction, service sections, features and footer; preserve business identity and all uploaded photo details; verify desktop and mobile
+- [ ] Confirm whether glass rooms and building renovation are offered before listing them as business services
 
 - [x] Add individual work details below every gallery image and verify category filtering on mobile and desktop
 

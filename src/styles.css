@@ -72,7 +72,7 @@
   --color-feature-backdrop: var(--feature-backdrop);
   --color-success: var(--success);
   --color-caution: var(--caution);
-  --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -91,9 +91,9 @@
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.45 0.17 258);
+  --primary: oklch(0.415 0.164 258);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.965 0.008 255);
+  --secondary: oklch(0.964 0.016 255);
   --secondary-foreground: var(--primary);
   --muted: oklch(0.96 0.006 255);
   --muted-foreground: oklch(0.49 0.018 255);
@@ -107,14 +107,19 @@
   --whatsapp: oklch(0.48 0.135 151);
   --success: oklch(0.43 0.13 155);
   --caution: oklch(0.5 0.12 75);
-  --brand-deep: oklch(0.3 0.095 258);
+  --brand-deep: oklch(0.305 0.11 258);
   --brand-ink: oklch(1 0 0);
-  --gold: oklch(0.76 0.168 70);
+  --gold: oklch(0.733 0.162 70);
   --gold-foreground: oklch(0.23 0.035 60);
   --hero-foreground: oklch(1 0 0);
   --hero-muted: oklch(0.94 0.004 255);
-  --feature-backdrop: oklch(0.16 0.005 255);
-  --overlay: linear-gradient(to right, oklch(0.12 0.01 255 / 0.8), oklch(0.12 0.01 255 / 0.25) 65%, oklch(0.12 0.01 255 / 0.1));
+  --feature-backdrop: oklch(0.465 0.27 265);
+  --overlay: linear-gradient(
+    to left,
+    oklch(0.12 0.01 255 / 0.75),
+    oklch(0.12 0.01 255 / 0.36) 65%,
+    oklch(0.12 0.01 255 / 0.12)
+  );
   --card-overlay: linear-gradient(to top, oklch(0.15 0.02 255 / 0.9), transparent 70%);
   --shadow-card: 0 8px 25px oklch(0.3 0.07 255 / 0.08);
 }
@@ -130,34 +135,109 @@
   }
 }
 
-@utility bg-overlay { background-image: var(--overlay); }
-@utility bg-card-overlay { background-image: var(--card-overlay); }
-@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@utility animate-fade-up { animation: fade-up 0.8s ease-out both; }
+@utility bg-overlay {
+  background-image: var(--overlay);
+}
+@utility bg-card-overlay {
+  background-image: var(--card-overlay);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
 /* شريط إعلاني متحرك: يقرأ من اليمين لليسار، فيتحرك المحتوى إلى اليسار ويدخل من اليمين */
-@keyframes marquee { from { transform: translateX(50%); } to { transform: translateX(0); } }
-@utility animate-marquee { animation: marquee 26s linear infinite; }
+@keyframes marquee {
+  from {
+    transform: translateX(50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@utility animate-marquee {
+  animation: marquee 26s linear infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); letter-spacing: 0; }
-  ::selection { background: var(--gold); color: var(--gold-foreground); }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--gold-foreground);
+  }
 }
-@utility shadow-service { box-shadow: var(--shadow-card); }
-@utility brand-wedge { clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%); }
-@utility hero-frame { height: min(64svh, 620px); min-height: 460px; }
+@utility shadow-service {
+  box-shadow: var(--shadow-card);
+}
+@utility brand-wedge {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+}
+@utility hero-frame {
+  height: min(68svh, 650px);
+  min-height: 460px;
+}
 /* Photographic service covers remain readable in the light theme. */
-section > .bg-overlay ~ div { color: var(--hero-foreground); }
-section > .bg-overlay ~ div .text-muted-foreground { color: var(--hero-muted); }
-section > .bg-overlay ~ div h1 .text-primary { color: var(--gold); }
+section > .bg-overlay ~ div {
+  color: var(--hero-foreground);
+}
+section > .bg-overlay ~ div .text-muted-foreground {
+  color: var(--hero-muted);
+}
+section > .bg-overlay ~ div h1 .text-primary {
+  color: var(--gold);
+}
 @media (max-width: 767px) {
-  .hero-frame { height: 60svh; min-height: 420px; max-height: 560px; }
+  .hero-frame {
+    height: 64svh;
+    min-height: 390px;
+    max-height: 500px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-fade-up { animation: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.service-heading {
+  background: var(--brand-deep);
+  color: var(--brand-ink);
+  border-block: 1px solid var(--gold);
+}
+.service-tile {
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-card);
+}
+.service-tile img {
+  transition: transform 0.5s ease;
+}
+.service-tile:hover img {
+  transform: scale(1.035);
 }

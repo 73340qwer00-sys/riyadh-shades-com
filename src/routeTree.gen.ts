@@ -12,8 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CampaignKeywordsRouteImport } from './routes/campaign-keywords'
+import { Route as CarShadesRiyadhRouteImport } from './routes/car-shades-riyadh'
+import { Route as FencesRiyadhRouteImport } from './routes/fences-riyadh'
+import { Route as HangarsRiyadhRouteImport } from './routes/hangars-riyadh'
+import { Route as LexanShadesRiyadhRouteImport } from './routes/lexan-shades-riyadh'
+import { Route as PergolasRiyadhRouteImport } from './routes/pergolas-riyadh'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SandwichPanelRiyadhRouteImport } from './routes/sandwich-panel-riyadh'
+import { Route as SchoolShadesRiyadhRouteImport } from './routes/school-shades-riyadh'
+import { Route as ScreensRiyadhRouteImport } from './routes/screens-riyadh'
+import { Route as ShadesRiyadhRouteImport } from './routes/shades-riyadh'
+import { Route as TentsRiyadhRouteImport } from './routes/tents-riyadh'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +39,31 @@ const CampaignKeywordsRoute = CampaignKeywordsRouteImport.update({
   path: '/campaign-keywords',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarShadesRiyadhRoute = CarShadesRiyadhRouteImport.update({
+  id: '/car-shades-riyadh',
+  path: '/car-shades-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FencesRiyadhRoute = FencesRiyadhRouteImport.update({
+  id: '/fences-riyadh',
+  path: '/fences-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HangarsRiyadhRoute = HangarsRiyadhRouteImport.update({
+  id: '/hangars-riyadh',
+  path: '/hangars-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LexanShadesRiyadhRoute = LexanShadesRiyadhRouteImport.update({
+  id: '/lexan-shades-riyadh',
+  path: '/lexan-shades-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PergolasRiyadhRoute = PergolasRiyadhRouteImport.update({
+  id: '/pergolas-riyadh',
+  path: '/pergolas-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -40,28 +74,75 @@ const SandwichPanelRiyadhRoute = SandwichPanelRiyadhRouteImport.update({
   path: '/sandwich-panel-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchoolShadesRiyadhRoute = SchoolShadesRiyadhRouteImport.update({
+  id: '/school-shades-riyadh',
+  path: '/school-shades-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreensRiyadhRoute = ScreensRiyadhRouteImport.update({
+  id: '/screens-riyadh',
+  path: '/screens-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShadesRiyadhRoute = ShadesRiyadhRouteImport.update({
+  id: '/shades-riyadh',
+  path: '/shades-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentsRiyadhRoute = TentsRiyadhRouteImport.update({
+  id: '/tents-riyadh',
+  path: '/tents-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/car-shades-riyadh': typeof CarShadesRiyadhRoute
+  '/fences-riyadh': typeof FencesRiyadhRoute
+  '/hangars-riyadh': typeof HangarsRiyadhRoute
+  '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
+  '/screens-riyadh': typeof ScreensRiyadhRoute
+  '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/tents-riyadh': typeof TentsRiyadhRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/car-shades-riyadh': typeof CarShadesRiyadhRoute
+  '/fences-riyadh': typeof FencesRiyadhRoute
+  '/hangars-riyadh': typeof HangarsRiyadhRoute
+  '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
+  '/screens-riyadh': typeof ScreensRiyadhRoute
+  '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/tents-riyadh': typeof TentsRiyadhRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/campaign-keywords': typeof CampaignKeywordsRoute
+  '/car-shades-riyadh': typeof CarShadesRiyadhRoute
+  '/fences-riyadh': typeof FencesRiyadhRoute
+  '/hangars-riyadh': typeof HangarsRiyadhRoute
+  '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/privacy': typeof PrivacyRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
+  '/screens-riyadh': typeof ScreensRiyadhRoute
+  '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/tents-riyadh': typeof TentsRiyadhRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -69,30 +150,66 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/campaign-keywords'
+    | '/car-shades-riyadh'
+    | '/fences-riyadh'
+    | '/hangars-riyadh'
+    | '/lexan-shades-riyadh'
+    | '/pergolas-riyadh'
     | '/privacy'
     | '/sandwich-panel-riyadh'
+    | '/school-shades-riyadh'
+    | '/screens-riyadh'
+    | '/shades-riyadh'
+    | '/tents-riyadh'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/campaign-keywords'
+    | '/car-shades-riyadh'
+    | '/fences-riyadh'
+    | '/hangars-riyadh'
+    | '/lexan-shades-riyadh'
+    | '/pergolas-riyadh'
     | '/privacy'
     | '/sandwich-panel-riyadh'
+    | '/school-shades-riyadh'
+    | '/screens-riyadh'
+    | '/shades-riyadh'
+    | '/tents-riyadh'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/campaign-keywords'
+    | '/car-shades-riyadh'
+    | '/fences-riyadh'
+    | '/hangars-riyadh'
+    | '/lexan-shades-riyadh'
+    | '/pergolas-riyadh'
     | '/privacy'
     | '/sandwich-panel-riyadh'
+    | '/school-shades-riyadh'
+    | '/screens-riyadh'
+    | '/shades-riyadh'
+    | '/tents-riyadh'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CampaignKeywordsRoute: typeof CampaignKeywordsRoute
+  CarShadesRiyadhRoute: typeof CarShadesRiyadhRoute
+  FencesRiyadhRoute: typeof FencesRiyadhRoute
+  HangarsRiyadhRoute: typeof HangarsRiyadhRoute
+  LexanShadesRiyadhRoute: typeof LexanShadesRiyadhRoute
+  PergolasRiyadhRoute: typeof PergolasRiyadhRoute
   PrivacyRoute: typeof PrivacyRoute
   SandwichPanelRiyadhRoute: typeof SandwichPanelRiyadhRoute
+  SchoolShadesRiyadhRoute: typeof SchoolShadesRiyadhRoute
+  ScreensRiyadhRoute: typeof ScreensRiyadhRoute
+  ShadesRiyadhRoute: typeof ShadesRiyadhRoute
+  TentsRiyadhRoute: typeof TentsRiyadhRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -118,6 +235,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampaignKeywordsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/car-shades-riyadh': {
+      id: '/car-shades-riyadh'
+      path: '/car-shades-riyadh'
+      fullPath: '/car-shades-riyadh'
+      preLoaderRoute: typeof CarShadesRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fences-riyadh': {
+      id: '/fences-riyadh'
+      path: '/fences-riyadh'
+      fullPath: '/fences-riyadh'
+      preLoaderRoute: typeof FencesRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hangars-riyadh': {
+      id: '/hangars-riyadh'
+      path: '/hangars-riyadh'
+      fullPath: '/hangars-riyadh'
+      preLoaderRoute: typeof HangarsRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexan-shades-riyadh': {
+      id: '/lexan-shades-riyadh'
+      path: '/lexan-shades-riyadh'
+      fullPath: '/lexan-shades-riyadh'
+      preLoaderRoute: typeof LexanShadesRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pergolas-riyadh': {
+      id: '/pergolas-riyadh'
+      path: '/pergolas-riyadh'
+      fullPath: '/pergolas-riyadh'
+      preLoaderRoute: typeof PergolasRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -132,6 +284,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SandwichPanelRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/school-shades-riyadh': {
+      id: '/school-shades-riyadh'
+      path: '/school-shades-riyadh'
+      fullPath: '/school-shades-riyadh'
+      preLoaderRoute: typeof SchoolShadesRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screens-riyadh': {
+      id: '/screens-riyadh'
+      path: '/screens-riyadh'
+      fullPath: '/screens-riyadh'
+      preLoaderRoute: typeof ScreensRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shades-riyadh': {
+      id: '/shades-riyadh'
+      path: '/shades-riyadh'
+      fullPath: '/shades-riyadh'
+      preLoaderRoute: typeof ShadesRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tents-riyadh': {
+      id: '/tents-riyadh'
+      path: '/tents-riyadh'
+      fullPath: '/tents-riyadh'
+      preLoaderRoute: typeof TentsRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -139,8 +319,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CampaignKeywordsRoute: CampaignKeywordsRoute,
+  CarShadesRiyadhRoute: CarShadesRiyadhRoute,
+  FencesRiyadhRoute: FencesRiyadhRoute,
+  HangarsRiyadhRoute: HangarsRiyadhRoute,
+  LexanShadesRiyadhRoute: LexanShadesRiyadhRoute,
+  PergolasRiyadhRoute: PergolasRiyadhRoute,
   PrivacyRoute: PrivacyRoute,
   SandwichPanelRiyadhRoute: SandwichPanelRiyadhRoute,
+  SchoolShadesRiyadhRoute: SchoolShadesRiyadhRoute,
+  ScreensRiyadhRoute: ScreensRiyadhRoute,
+  ShadesRiyadhRoute: ShadesRiyadhRoute,
+  TentsRiyadhRoute: TentsRiyadhRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

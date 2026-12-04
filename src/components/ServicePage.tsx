@@ -1,0 +1,132 @@
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { WorkPhotoCard } from "@/components/WorkPhotoCard";
+import { ArrowLeft, Check, MessageCircle, Phone } from "lucide-react";
+import { gallery, servicePages } from "@/lib/services";
+import { site } from "@/lib/site";
+
+export function ServicePage({ service }: { service: (typeof servicePages)[number] }) {
+  const category = "category" in service ? service.category : undefined;
+  const photos = category ? gallery.filter((photo) => photo.category === category) : [];
+  return (
+    <main>
+      <section className="relative overflow-hidden py-16 md:py-24">
+        <img
+          src={service.img}
+          alt={service.title}
+          width={1600}
+          height={900}
+          className="absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-overlay" />
+        <div className="relative mx-auto max-w-6xl px-5 text-hero-foreground">
+          <Link to="/" className="text-sm text-hero-muted">
+            الرئيسية
+          </Link>
+          <span className="mx-3">/</span>
+          <span className="text-sm">{service.title}</span>
+          <h1 className="mt-6 max-w-3xl text-3xl font-black leading-relaxed md:text-4xl">
+            {service.title}
+          </h1>
+          <p className="mt-4 max-w-2xl leading-8 text-hero-muted">{service.description}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild className="bg-gold text-gold-foreground hover:bg-gold/90">
+              <a
+                href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بعرض سعر: " + service.title)}`}
+              >
+                <MessageCircle />
+                طلب عرض سعر
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="border-hero-foreground bg-transparent text-hero-foreground hover:bg-hero-foreground hover:text-primary"
+            >
+              <a href={`tel:${site.phone}`}>
+                <Phone />
+                اتصل الآن
+              </a>
+            </Button>
+          </div>
+          {"illustration" in service && (
+            <p className="mt-5 text-xs text-hero-muted">
+              صورة توضيحية للخدمة، وليست من معرض أعمالنا.
+            </p>
+          )}
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.5fr_1fr]">
+        <div>
+          <h2 className="text-2xl font-bold text-primary">تفاصيل {service.title}</h2>
+          <p className="mt-5 leading-8 text-muted-foreground">{service.description}</p>
+          <ul className="mt-6 space-y-4">
+            {service.details.map((detail) => (
+              <li key={detail} className="flex items-start gap-3 text-sm leading-8">
+                <Check className="mt-2 size-4 shrink-0 text-primary" />
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-8 text-muted-foreground">
+            نخدم المشاريع في {site.city}. تُحدد الخامات والمقاسات وموعد التنفيذ والتكلفة بعد معرفة
+            متطلبات موقعك.
+          </p>
+        </div>
+        <aside className="border-r-2 border-gold bg-secondary p-6">
+          <h2 className="text-xl font-bold text-primary">الأنواع والاستخدامات</h2>
+          <ul className="mt-5 space-y-3">
+            {service.types.map((type) => (
+              <li key={type}>
+                <Button
+                  asChild
+                  variant="link"
+                  className="h-auto justify-start whitespace-normal p-0 text-sm"
+                >
+                  <a
+                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بالاستفسار عن " + type)}`}
+                  >
+                    <ArrowLeft className="size-3" />
+                    {type}
+                  </a>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </section>
+      {photos.length > 0 && (
+        <section className="bg-secondary py-14">
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 className="mb-8 text-center text-2xl font-bold text-primary">
+              من أعمالنا في {service.title}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {photos.map((work) => (
+                <WorkPhotoCard key={work.img} work={work} />
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Button asChild variant="outline">
+                <Link to="/" hash="gallery" search={category ? { category } : {}}>
+                  معرض الأعمال الكامل
+                  <ArrowLeft />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+      <section className="bg-primary px-5 py-12 text-center text-primary-foreground">
+        <h2 className="text-2xl font-bold">للاستفسار عن {service.title}</h2>
+        <Button asChild size="lg" className="mt-6 bg-gold text-gold-foreground hover:bg-gold/90">
+          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(service.title)}`}>
+            <MessageCircle />
+            تواصل معنا
+          </a>
+        </Button>
+      </section>
+    </main>
+  );
+}
