@@ -10,12 +10,15 @@ export function SiteBanner() {
   return (
     <div className="bg-brand-deep text-brand-ink">
       <div className="mx-auto flex min-h-8 max-w-7xl items-center justify-between gap-3 px-4 text-xs">
-        <span className="truncate">
-          {site.name}
-          <span className="mr-3 hidden sm:inline">
-            المظلات والسواتر والسندويتش بنل في {site.city}
-          </span>
-        </span>
+        <div className="min-w-0 flex-1 overflow-hidden">
+          <div className="flex w-max animate-marquee">
+            {[false, true].map((hidden) => (
+              <div key={String(hidden)} aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-6 px-3">
+                {[site.name, ...site.banner.services].map((item) => <span key={item} className="whitespace-nowrap">{item}</span>)}
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="flex shrink-0 items-center gap-4">
           <a href={`https://wa.me/${site.whatsapp}`} className="hidden items-center gap-2 sm:flex">
             <MessageCircle className="size-3" />
