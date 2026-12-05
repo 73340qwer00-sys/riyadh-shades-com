@@ -16,6 +16,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        contactCall: "contact-action bg-primary text-primary-foreground hover:bg-brand-deep focus-visible:ring-primary",
+        contactWhatsapp: "contact-action bg-whatsapp text-primary-foreground hover:bg-whatsapp/90 focus-visible:ring-whatsapp",
       },
       size: {
         default: "h-9 px-4 py-2",
