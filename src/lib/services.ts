@@ -1,4 +1,7 @@
-import fenceIllustration from "@/assets/agricultural-fence.webp.asset.json";
+import fence1 from "@/assets/farm-fence-1.jpg.asset.json";
+import fence2 from "@/assets/farm-fence-2.jpg.asset.json";
+import fence3 from "@/assets/farm-fence-3.jpg.asset.json";
+import fence4 from "@/assets/farm-fence-4.jpg.asset.json";
 import carShade from "@/assets/car-shade.jpg";
 import tent from "@/assets/bedouin-tent.jpg";
 import pergola from "@/assets/pergola.jpg";
@@ -184,6 +187,7 @@ export const galleryCategories = [
   "برجولات",
   "هناجر",
   "سندويتش بنل",
+  "شبوك زراعية",
 ] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
@@ -195,6 +199,38 @@ export const gallery: {
   material: string;
   usage: string;
 }[] = [
+  {
+    category: "شبوك زراعية",
+    title: "تركيب شبك بأعمدة ودعامات جانبية",
+    img: fence1.url,
+    description: "أعمال تركيب شبك لتسوير الأرض، بأعمدة مثبتة على قواعد ودعامات مائلة وأسلاك علوية.",
+    material: "شبك معدني وأعمدة ودعامات معدنية؛ المقاسات حسب الطلب",
+    usage: "تسوير الأراضي والمزارع",
+  },
+  {
+    category: "شبوك زراعية",
+    title: "تجهيز أعمدة الشبك وتركيب الأسلاك",
+    img: fence2.url,
+    description: "مرحلة تجهيز أعمدة التسوير وتركيب الأسلاك العلوية على امتداد حدود الأرض.",
+    material: "أعمدة وأسلاك معدنية؛ المواصفات حسب متطلبات الموقع",
+    usage: "تجهيز حدود الأراضي للتسوير",
+  },
+  {
+    category: "شبوك زراعية",
+    title: "سياج شبكي بأسلاك شائكة حلزونية",
+    img: fence3.url,
+    description: "سياج من الشبك المعدني بأعمدة داكنة وأسلاك شائكة حلزونية أعلى السياج.",
+    material: "شبك معدني وأعمدة وأسلاك شائكة حلزونية",
+    usage: "تسوير حدود الأراضي والمواقع",
+  },
+  {
+    category: "شبوك زراعية",
+    title: "شبك لتسوير أرض بأسلاك علوية",
+    img: fence4.url,
+    description: "شبك ممتد على حدود الأرض، مع أعمدة ذات امتدادات مائلة وأسلاك شائكة علوية.",
+    material: "شبك معدني وأعمدة وأسلاك شائكة؛ الارتفاع حسب الطلب",
+    usage: "تسوير المزارع والأراضي المفتوحة",
+  },
   {
     category: "مظلات مدارس",
     title: "مظلة للساحة الداخلية للمدرسة",
@@ -552,8 +588,8 @@ export const servicePages = [
   {
     path: "/fences-riyadh",
     title: "شبوك زراعية الرياض",
-    img: fenceIllustration.url,
-    illustration: true,
+    category: "شبوك زراعية",
+    img: fence4.url,
     description:
       "شبوك لتسوير الأراضي والمزارع، مع تحديد طول المسار والارتفاع والأعمدة والبوابات حسب الموقع.",
     types: ["شبوك مزارع", "تسوير أراضٍ", "أعمدة وبوابات", "شبوك حدودية"],

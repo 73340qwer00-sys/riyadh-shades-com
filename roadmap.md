@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Add four uploaded agricultural fence photos to the shared gallery and fence service card/page; verify category filtering and photo loading on mobile and desktop
+
 - [x] Rebuild the reference-style header, slideshow, complete service navigation, introduction, service sections, features and footer; preserve business identity and all uploaded photo details; verify desktop and mobile
 - [ ] Confirm whether glass rooms and building renovation are offered before listing them as business services
 
