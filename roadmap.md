@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Place the slideshow above the work gallery, with the gallery immediately below it; verify mobile and desktop order
+
 - [x] Move the work gallery and category filters directly below the homepage header; verify first-screen visibility and filtering on mobile and desktop
 
 - [x] Add four uploaded agricultural fence photos to the shared gallery and fence service card/page; verify category filtering and photo loading on mobile and desktop

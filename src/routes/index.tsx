@@ -406,8 +406,8 @@ function Index() {
   }, [search.category]);
   return (
     <main>
-      <Gallery cat={cat} setCat={setCat} />
       <Hero />
+      <Gallery cat={cat} setCat={setCat} />
       <Introduction />
       <Services />
       <Features />
