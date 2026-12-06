@@ -374,7 +374,7 @@ function Gallery({
 }) {
   const items = cat === "الكل" ? gallery : gallery.filter((work) => work.category === cat);
   return (
-    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14">
+    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-6 md:py-10">
       <SectionTitle title="معرض أعمالنا" text="صور الأعمال وتفاصيل الخامة والاستخدام." />
       <div className="mb-8 flex flex-wrap justify-center gap-2">
         {(["الكل", ...galleryCategories] as const).map((category) => (
@@ -406,6 +406,7 @@ function Index() {
   }, [search.category]);
   return (
     <main>
+      <Gallery cat={cat} setCat={setCat} />
       <Hero />
       <Introduction />
       <Services />
@@ -437,7 +438,6 @@ function Index() {
           </div>
         </div>
       </section>
-      <Gallery cat={cat} setCat={setCat} />
       <section className="bg-secondary px-5 py-12">
         <div className="mx-auto max-w-6xl text-center">
           <h2 className="text-2xl font-bold text-primary">نخدم مشاريعك في {site.city}</h2>
