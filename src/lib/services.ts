@@ -2,8 +2,13 @@ import fence1 from "@/assets/farm-fence-1.jpg.asset.json";
 import fence2 from "@/assets/farm-fence-2.jpg.asset.json";
 import fence3 from "@/assets/farm-fence-3.jpg.asset.json";
 import fence4 from "@/assets/farm-fence-4.jpg.asset.json";
+import tent1 from "@/assets/tent-work-1.jpg.asset.json";
+import tent2 from "@/assets/tent-work-2.jpg.asset.json";
+import tent3 from "@/assets/tent-work-3.jpg.asset.json";
+import tent4 from "@/assets/tent-work-4.jpg.asset.json";
+import tent5 from "@/assets/tent-work-5.jpg.asset.json";
+import tent6 from "@/assets/tent-work-6.jpg.asset.json";
 import carShade from "@/assets/car-shade.jpg";
-import tent from "@/assets/bedouin-tent.jpg";
 import pergola from "@/assets/pergola.jpg";
 import screens from "@/assets/screens.jpg";
 import hangar from "@/assets/hangar.jpg";
@@ -92,7 +97,7 @@ export const mainWorks = [
   { title: "سواتر", img: screens },
   { title: "برجولات", img: pergola },
   { title: "هناجر", img: hangar },
-  { title: "بيوت شعر", img: tent },
+  { title: "بيوت شعر", img: tent4.url },
   { title: "مظلات مسابح", img: pool },
 ];
 
@@ -188,6 +193,7 @@ export const galleryCategories = [
   "هناجر",
   "سندويتش بنل",
   "شبوك زراعية",
+  "خيام وبيوت شعر",
 ] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
@@ -199,6 +205,54 @@ export const gallery: {
   material: string;
   usage: string;
 }[] = [
+  {
+    category: "خيام وبيوت شعر",
+    title: "خيمة جلسة مفتوحة للحوش",
+    img: tent1.url,
+    description: "خيمة بسقف هرمي فاتح وجوانب مخططة، مع واجهة مفتوحة وهيكل معدني ظاهر فوق مساحة عشب صناعي.",
+    material: "تغطية قماش وهيكل معدني؛ نوع القماش وسماكته حسب الطلب",
+    usage: "جلسات الأحواش والحدائق",
+  },
+  {
+    category: "خيام وبيوت شعر",
+    title: "بيت شعر مغلق بباب ونوافذ",
+    img: tent2.url,
+    description: "بيت شعر مستطيل بجوانب داكنة وخطوط فاتحة، وسقف فاتح بحافة متموجة، مع باب ونوافذ بإطارات فاتحة.",
+    material: "كسوة قماش وإطارات للباب والنوافذ؛ التبطين والمواصفات حسب الطلب",
+    usage: "مجالس الأحواش والاستراحات",
+  },
+  {
+    category: "خيام وبيوت شعر",
+    title: "بيت شعر على السطح",
+    img: tent3.url,
+    description: "بيت شعر بجوانب مخططة وسقف هرمي فاتح، مع مدخل جانبي ونافذة، ظاهر على سطح المبنى أثناء التجهيز.",
+    material: "كسوة قماش؛ الهيكل والتثبيت والتبطين حسب متطلبات الموقع",
+    usage: "جلسات الأسطح بعد التأكد من ملاءمة الموقع والتثبيت",
+  },
+  {
+    category: "خيام وبيوت شعر",
+    title: "خيمة واسعة بواجهة مفتوحة ونوافذ",
+    img: tent4.url,
+    description: "خيمة بسقف داكن ومدخل أمامي واسع، وجوانب مخططة تضم نافذتين شفافيتين، مع بطانة داخلية مزخرفة ظاهرة.",
+    material: "قماش وبطانة داخلية ونوافذ شفافة؛ نوع الخامات حسب الطلب",
+    usage: "الجلسات الخارجية واستقبال الضيوف في الأحواش",
+  },
+  {
+    category: "خيام وبيوت شعر",
+    title: "بيت شعر بمدخلين للاستراحة",
+    img: tent5.url,
+    description: "بيت شعر واسع بسقف داكن وفتحتَي دخول أماميتين بينهما فاصل قماشي، مع نوافذ شفافة وبطانة داخلية مزخرفة.",
+    material: "كسوة قماش وبطانة داخلية ونوافذ شفافة؛ التقسيمات حسب الطلب",
+    usage: "مجالس الاستراحات والجلسات العائلية",
+  },
+  {
+    category: "خيام وبيوت شعر",
+    title: "خيمة فاتحة بمدخل مركزي",
+    img: tent6.url,
+    description: "خيمة بلون فاتح وخطوط داكنة، بسقف هرمي ومدخل مركزي وستائر جانبية ونافذتين، على قاعدة مرتفعة أثناء التجهيز.",
+    material: "قماش ونوافذ وستائر جانبية؛ نوع القماش والتبطين حسب الطلب",
+    usage: "جلسات المزارع والاستراحات",
+  },
   {
     category: "شبوك زراعية",
     title: "تركيب شبك بأعمدة ودعامات جانبية",
@@ -574,8 +628,8 @@ export const servicePages = [
   {
     path: "/tents-riyadh",
     title: "خيام وبيوت شعر الرياض",
-    img: tent,
-    illustration: true,
+    category: "خيام وبيوت شعر",
+    img: tent4.url,
     description:
       "بيوت شعر وخيام للجلسات والاستراحات، مع اختيار المقاسات والتقسيمات والتشطيبات حسب الطلب.",
     types: ["بيوت شعر", "خيام جلسات", "جلسات استراحات", "تجهيزات داخلية"],
