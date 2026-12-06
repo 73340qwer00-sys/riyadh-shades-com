@@ -30,6 +30,8 @@ import csGarage from "@/assets/carshade-c35a94dcc957fbdba6b8d03edcf6d1b6.jpg.ass
 import hgClosed from "@/assets/hangar-12a36d3575fa0985aa246979208037e4.jpg.asset.json";
 import hgFrame from "@/assets/hangar-92620b2db1efeefe749389848e337b42.jpg.asset.json";
 import hgWide from "@/assets/hangar-fa41f8491326f3ada55fd5a4868c15c1.jpg.asset.json";
+import hgInstall from "@/assets/hangar-installation-1.jpg.asset.json";
+import hgPurlins from "@/assets/hangar-installation-2.jpg.asset.json";
 import pgLouver from "@/assets/pergola-b8d9283e263f6aff6f58deb77659afd3.jpg.asset.json";
 import pgWoodWall from "@/assets/pergola-40f5009c9ff3c7eb74f5881e634aeb76_1.jpg.asset.json";
 import pgFirepit from "@/assets/pergola-9d9e2db398e14fcc6fd67133e0b28386.jpg.asset.json";
@@ -471,6 +473,22 @@ export const gallery: {
   },
   {
     category: "هناجر",
+    title: "تركيب أعمدة وعوارض هنجر حديد",
+    img: hgInstall.url,
+    description: "مرحلة تركيب أعمدة الهيكل والعوارض الجملونية وربط الدعامات، قبل استكمال مدادات السقف والتغطية.",
+    material: "أعمدة وعوارض ودعامات حديد؛ المقاسات والتشطيب حسب متطلبات المشروع",
+    usage: "إنشاء هياكل الهناجر والمستودعات",
+  },
+  {
+    category: "هناجر",
+    title: "هيكل هنجر واسع بمدادات سقف",
+    img: hgPurlins.url,
+    description: "هيكل حديد بسقف جملوني ومدادات ممتدة بين العوارض، ظاهر أثناء التجهيز وقبل تركيب تغطية السقف والجوانب.",
+    material: "أعمدة وعوارض ومدادات حديد؛ نوع التغطية يُحدد عند الطلب",
+    usage: "هياكل المستودعات والمخازن والمساحات الخدمية",
+  },
+  {
+    category: "هناجر",
     title: "مستودع حديد مغلق",
     img: hgClosed.url,
     description: "مستودع مغلق بتغطية لجوانب المبنى وسقفه.",
@@ -481,8 +499,8 @@ export const gallery: {
     category: "هناجر",
     title: "هيكل هنجر جملوني",
     img: hgFrame.url,
-    description: "هيكل هنجر بسقف جملوني قبل استكمال التغطية.",
-    material: "هيكل حديد",
+    description: "هيكل هنجر بسقف جملوني ومدادات سقف منتظمة، مع جدران بلوك جانبية قيد التنفيذ، قبل استكمال تغطية السقف والجوانب.",
+    material: "أعمدة وعوارض ومدادات حديد؛ التغطية والمقاسات حسب متطلبات المشروع",
     usage: "الهناجر والمستودعات",
   },
   {
