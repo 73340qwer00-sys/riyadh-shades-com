@@ -87,8 +87,14 @@ export const campaignKeywords: CampaignKeyword[] = rows.map(([id, text, status])
 });
 
 export function normalizeKeyword(text: string) {
-  return text.normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-    .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase();
+  return text
+    .normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 }
 
 export function filterKeywords(
@@ -98,9 +104,10 @@ export function filterKeywords(
   status: KeywordStatus | "all" = "all",
 ) {
   const terms = normalizeKeyword(query).split(" ").filter(Boolean);
-  return keywords.filter((keyword) =>
-    terms.every((term) => normalizeKeyword(keyword.text).includes(term)) &&
-    (service === "all" || keyword.services.includes(service)) &&
-    (status === "all" || keyword.status === status),
+  return keywords.filter(
+    (keyword) =>
+      terms.every((term) => normalizeKeyword(keyword.text).includes(term)) &&
+      (service === "all" || keyword.services.includes(service)) &&
+      (status === "all" || keyword.status === status),
   );
 }

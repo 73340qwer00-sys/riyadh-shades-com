@@ -12,8 +12,9 @@ describe("Campaign keyword filtering", () => {
     expect(result.some((word) => word.text === "مظلات سيارات")).toBe(false);
   });
   it("combines search, service and status filters", () => {
-    expect(filterKeywords(campaignKeywords, "المدينة", "screens", "paused").map((word) => word.text))
-      .toEqual(["مظلات وسواتر المدينة"]);
+    expect(
+      filterKeywords(campaignKeywords, "المدينة", "screens", "paused").map((word) => word.text),
+    ).toEqual(["مظلات وسواتر المدينة"]);
     expect(filterKeywords(campaignKeywords, "المدينة", "panel", "paused")).toEqual([]);
   });
   it("does not count paused or removed words as enabled eligible words", () => {

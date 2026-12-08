@@ -54,7 +54,8 @@ function BlogIndex() {
                 />
               </Link>
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                <span className="text-xs font-bold text-primary">{post.category}</span>
+                <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <CalendarDays className="size-3.5 text-gold" />
                     <time dateTime={post.date}>{post.dateLabel}</time>
@@ -65,7 +66,11 @@ function BlogIndex() {
                   </span>
                 </div>
                 <h2 className="mt-3 text-lg font-bold leading-8 text-foreground">
-                  <Link to="/blog/$slug" params={{ slug: post.slug }} className="hover:text-primary">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: post.slug }}
+                    className="hover:text-primary"
+                  >
                     {post.title}
                   </Link>
                 </h2>

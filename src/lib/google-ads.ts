@@ -20,7 +20,11 @@ export async function loadGoogleAds(): Promise<boolean> {
   if (!permitted) return false;
   if (document.querySelector("script[data-google-ads]")) return true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag =
+    window.gtag ||
+    function (...args: unknown[]) {
+      window.dataLayer.push(args);
+    };
   window.gtag("set", "developer_id.dZjgwMW", true);
   window.gtag("js", new Date());
   window.gtag("config", GOOGLE_ADS_ID, { allow_ad_personalization_signals: false });
@@ -45,11 +49,20 @@ export function refuseAdvertising() {
   setDisabled(true);
   saveChoices({ advertising: "denied" });
   try {
-    localStorage.setItem("advertising_notice", JSON.stringify({
-      at: Date.now(), choice: "denied", notice: "privacy-2026-11-30", recipient: "Google Ads",
-      purpose: "advertising measurement", method: "privacy-page",
-    }));
-  } catch { /* In-memory refusal still applies when browser storage is unavailable. */ }
+    localStorage.setItem(
+      "advertising_notice",
+      JSON.stringify({
+        at: Date.now(),
+        choice: "denied",
+        notice: "privacy-2026-11-30",
+        recipient: "Google Ads",
+        purpose: "advertising measurement",
+        method: "privacy-page",
+      }),
+    );
+  } catch {
+    /* In-memory refusal still applies when browser storage is unavailable. */
+  }
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0]?.trim();
     if (!name?.startsWith("_gcl_")) continue;

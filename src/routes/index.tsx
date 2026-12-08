@@ -37,11 +37,7 @@ export const Route = createFileRoute("/")({
     return category ? { category } : {};
   },
   head: () => ({
-    ...pageHead(
-      "/",
-      site.homeTitle,
-      site.homeDescription,
-    ),
+    ...pageHead("/", site.homeTitle, site.homeDescription),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(businessStructuredData()) }],
   }),
   component: Index,

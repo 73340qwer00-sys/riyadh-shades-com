@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDayId(dayId) {
+      return dayId is string && dayId.size() == 10 && dayId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidSiteStats(data) {
+      return data.keys().hasAll(['totalVisits', 'updatedAt'])
+        && data.keys().hasOnly(['totalVisits', 'updatedAt'])
+        && data.totalVisits is int
+        && data.totalVisits >= 1
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDailyVisit(data, dayId) {
+      return data.keys().hasAll(['date', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['date', 'count', 'updatedAt'])
+        && data.date is string
+        && data.date.size() == 10
+        && data.date == dayId
+        && data.count is int
+        && data.count >= 1
+        && data.updatedAt == request.time;
+    }
+
+    function isValidActiveVisitor(data, visitorId) {
+      return data.keys().hasAll(['sessionId', 'lastSeenAt'])
+        && data.keys().hasOnly(['sessionId', 'lastSeenAt'])
+        && data.sessionId is string
+        && data.sessionId.size() >= 8
+        && data.sessionId.size() <= 64
+        && data.sessionId == visitorId
+        && data.lastSeenAt == request.time;
+    }
+
+    match /site_stats/{statId} {
+      allow get: if statId == 'summary';
+      allow list: if false;
+      allow create: if statId == 'summary'
+        && isValidSiteStats(incoming())
+        && incoming().totalVisits == 1;
+      allow update: if statId == 'summary'
+        && isValidSiteStats(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt'])
+        && incoming().totalVisits == existing().totalVisits + 1;
+      allow delete: if false;
+    }
+
+    match /daily_visits/{dayId} {
+      allow get: if isValidDayId(dayId);
+      allow list: if false;
+      allow create: if isValidDayId(dayId)
+        && isValidDailyVisit(incoming(), dayId)
+        && incoming().count == 1;
+      allow update: if isValidDayId(dayId)
+        && isValidDailyVisit(incoming(), dayId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+        && incoming().date == existing().date
+        && incoming().count == existing().count + 1;
+      allow delete: if false;
+    }
+
+    match /active_visitors/{visitorId} {
+      allow get: if isValidId(visitorId);
+      allow list: if request.query.limit != null && request.query.limit <= 500;
+      allow create: if isValidId(visitorId)
+        && isValidActiveVisitor(incoming(), visitorId);
+      allow update: if isValidId(visitorId)
+        && isValidActiveVisitor(incoming(), visitorId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastSeenAt'])
+        && incoming().sessionId == existing().sessionId;
+      allow delete: if false;
+    }
+  }
+}

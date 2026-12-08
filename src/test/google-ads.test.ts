@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 async function setup(country: string, host = location.hostname) {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => `h=${host}\nloc=${country}\n` }));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({ ok: true, text: async () => `h=${host}\nloc=${country}\n` }),
+  );
   return import("@/lib/google-ads");
 }
 
@@ -22,7 +25,9 @@ describe("Google Ads base tag permissions", () => {
     expect(await ads.loadGoogleAds()).toBe(true);
     expect(await ads.loadGoogleAds()).toBe(true);
     expect(document.querySelectorAll("script[data-google-ads]")).toHaveLength(1);
-    expect(window.gtag).toHaveBeenCalledWith("config", "AW-18596019489", { allow_ad_personalization_signals: false });
+    expect(window.gtag).toHaveBeenCalledWith("config", "AW-18596019489", {
+      allow_ad_personalization_signals: false,
+    });
   });
   it("sends nothing for an unanswered consent-region visitor", async () => {
     const ads = await setup("DE");
@@ -35,12 +40,18 @@ describe("Google Ads base tag permissions", () => {
     expect(await ads.loadGoogleAds()).toBe(false);
   });
   it("blocks a saved refusal even outside consent regions", async () => {
-    localStorage.setItem("cookie_consent_advertising", JSON.stringify({ choice: "denied", at: Date.now() }));
+    localStorage.setItem(
+      "cookie_consent_advertising",
+      JSON.stringify({ choice: "denied", at: Date.now() }),
+    );
     const ads = await setup("SA");
     expect(await ads.loadGoogleAds()).toBe(false);
   });
   it("honors Global Privacy Control over a saved acceptance", async () => {
-    localStorage.setItem("cookie_consent_advertising", JSON.stringify({ choice: "granted", at: Date.now() }));
+    localStorage.setItem(
+      "cookie_consent_advertising",
+      JSON.stringify({ choice: "granted", at: Date.now() }),
+    );
     Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
     const ads = await setup("SA");
     expect(await ads.loadGoogleAds()).toBe(false);
@@ -50,11 +61,15 @@ describe("Google Ads base tag permissions", () => {
     await ads.loadGoogleAds();
     localStorage.setItem("cookie_consent_analytics", "unchanged");
     window.gtag = vi.fn(() => {
-      expect((window as unknown as Record<string, unknown>)["ga-disable-AW-18596019489"]).toBe(true);
+      expect((window as unknown as Record<string, unknown>)["ga-disable-AW-18596019489"]).toBe(
+        true,
+      );
     });
     ads.refuseAdvertising();
     expect(await ads.loadGoogleAds()).toBe(false);
-    expect(JSON.parse(localStorage.getItem("cookie_consent_advertising") ?? "{}").choice).toBe("denied");
+    expect(JSON.parse(localStorage.getItem("cookie_consent_advertising") ?? "{}").choice).toBe(
+      "denied",
+    );
     expect(localStorage.getItem("cookie_consent_analytics")).toBe("unchanged");
   });
 });
