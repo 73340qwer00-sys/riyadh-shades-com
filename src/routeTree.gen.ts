@@ -23,6 +23,8 @@ import { Route as SchoolShadesRiyadhRouteImport } from './routes/school-shades-r
 import { Route as ScreensRiyadhRouteImport } from './routes/screens-riyadh'
 import { Route as ShadesRiyadhRouteImport } from './routes/shades-riyadh'
 import { Route as TentsRiyadhRouteImport } from './routes/tents-riyadh'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +96,16 @@ const TentsRiyadhRoute = TentsRiyadhRouteImport.update({
   path: '/tents-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +122,8 @@ export interface FileRoutesByFullPath {
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +140,8 @@ export interface FileRoutesByTo {
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +159,8 @@ export interface FileRoutesById {
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +179,8 @@ export interface FileRouteTypes {
     | '/screens-riyadh'
     | '/shades-riyadh'
     | '/tents-riyadh'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +197,8 @@ export interface FileRouteTypes {
     | '/screens-riyadh'
     | '/shades-riyadh'
     | '/tents-riyadh'
+    | '/blog/$slug'
+    | '/blog'
   id:
     | '__root__'
     | '/'
@@ -193,6 +215,8 @@ export interface FileRouteTypes {
     | '/screens-riyadh'
     | '/shades-riyadh'
     | '/tents-riyadh'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +234,8 @@ export interface RootRouteChildren {
   ScreensRiyadhRoute: typeof ScreensRiyadhRoute
   ShadesRiyadhRoute: typeof ShadesRiyadhRoute
   TentsRiyadhRoute: typeof TentsRiyadhRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -312,6 +338,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TentsRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +370,8 @@ const rootRouteChildren: RootRouteChildren = {
   ScreensRiyadhRoute: ScreensRiyadhRoute,
   ShadesRiyadhRoute: ShadesRiyadhRoute,
   TentsRiyadhRoute: TentsRiyadhRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

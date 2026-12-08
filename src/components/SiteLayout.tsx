@@ -95,6 +95,13 @@ export function SiteHeader() {
           >
             سندويتش بنل
           </Link>
+          <Link
+            to="/blog"
+            className="px-2 py-6 text-xs font-bold hover:text-gold"
+            activeProps={{ className: "text-gold" }}
+          >
+            المدونة
+          </Link>
           <div className="group relative">
             <Button
               variant="ghost"
@@ -160,6 +167,9 @@ export function SiteHeader() {
           >
             تركيب سندويتش بنل
           </Link>
+          <Link to="/blog" onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
+            المدونة
+          </Link>
           <Link to="/about" onClick={() => setOpen(false)} className="block py-3 text-sm">
             من نحن
           </Link>
@@ -224,6 +234,9 @@ export function SiteFooter() {
             ))}
             <Link to="/sandwich-panel-riyadh" className="block text-sm hover:text-gold">
               تركيب سندويتش بنل
+            </Link>
+            <Link to="/blog" className="block text-sm hover:text-gold">
+              المدونة
             </Link>
             <Link to="/about" className="block text-sm hover:text-gold">
               من نحن
