@@ -39,8 +39,8 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead(
       "/",
-      site.searchTitle,
-      `توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات في ${site.city}. اتصل على ${site.phone} لطلب عرض سعر.`,
+      site.homeTitle,
+      site.homeDescription,
     ),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(businessStructuredData()) }],
   }),
@@ -443,7 +443,7 @@ function Index() {
           <h2 className="text-2xl font-bold text-primary">نخدم مشاريعك في {site.city}</h2>
           <p className="mt-4 flex items-center justify-center gap-2 text-sm leading-8 text-muted-foreground">
             <MapPin className="size-4 shrink-0" />
-            {site.address.streetAddress} — {site.city}
+            {site.locationLabel}
           </p>
           <Button asChild variant="link" className="mt-3">
             <a

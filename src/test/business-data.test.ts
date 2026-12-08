@@ -9,7 +9,7 @@ describe("Structured business identity", () => {
 
   it("identifies the user's confirmed workshop rather than the deleted duplicates", () => {
     expect(businessStructuredData().address).toMatchObject({
-      streetAddress: "الصناعيه القديم",
+      streetAddress: "الصناعية القديمة",
       postalCode: "14334",
       addressLocality: "الرياض",
       addressCountry: "SA",

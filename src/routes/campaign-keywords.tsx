@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/campaign-keywords")({
   head: () => pageHead("/campaign-keywords", `كلمات الحملة الإعلانية | ${site.name}`,
-    "كلمات حملة Search-1 مع حالة كل كلمة ونوع المطابقة وتصنيف الخدمة، وفق بيانات محفوظة بتاريخ 28 نوفمبر 2026."),
+    "كلمات حملة قوقل الإعلانية لخدمات المظلات والسواتر في الرياض، مع حالة كل كلمة ونوع المطابقة وتصنيف الخدمة وفق بيانات محفوظة في نوفمبر 2026."),
   component: CampaignKeywordsPage,
 });
 

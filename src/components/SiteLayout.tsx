@@ -251,7 +251,7 @@ export function SiteFooter() {
           <div className="space-y-5 text-sm">
             <p className="flex items-start gap-3 leading-7">
               <MapPin className="mt-1 size-4 shrink-0 text-gold" />
-              {site.city} — {site.address.streetAddress}
+              {site.locationLabel}
             </p>
             <a href={`tel:${site.phone}`} className="flex items-center gap-3 hover:text-gold">
               <Phone className="size-4 text-gold" />

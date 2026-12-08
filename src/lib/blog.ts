@@ -14,6 +14,7 @@ export type BlogPost = {
   date: string;
   dateLabel: string;
   excerpt: string;
+  metaDescription: string;
   img: string;
   imgAlt: string;
   readingMinutes: number;
@@ -25,6 +26,8 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "car-shades-guide",
+    metaDescription:
+      "دليل عملي لاختيار مظلات السيارات في الرياض: قياس الموقف، اتجاه الشمس، والفرق بين القماش واللكسان قبل رفع المقاسات وطلب عرض السعر.",
     title: "دليل اختيار مظلات السيارات المناسبة لمساحة منزلك في الرياض",
     date: "2026-11-18",
     dateLabel: "18 نوفمبر 2026",
@@ -73,6 +76,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "screen-types-guide",
+    metaDescription:
+      "تعرّف على أنواع السواتر في الرياض وخاماتها وارتفاعاتها، وكيف تختار الساتر المناسب لسور منزلك أو سطحك بما يتناسق مع واجهة المبنى.",
     title: "السواتر في الرياض: أنواعها وكيف تختار الساتر المناسب لواجهة منزلك",
     date: "2026-11-05",
     dateLabel: "5 نوفمبر 2026",
@@ -119,6 +124,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "lexan-vs-fabric-shades",
+    metaDescription:
+      "مقارنة بين مظلات اللكسان ومظلات القماش في الرياض من حيث التظليل والحرارة والصيانة والتكلفة، لاختيار التغطية الأنسب لمساحة مشروعك.",
     title: "الفرق بين مظلات اللكسان والقماش: أيهما أنسب لأجواء الرياض؟",
     date: "2026-10-21",
     dateLabel: "21 أكتوبر 2026",

@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
 const service = servicePages[5];
 export const Route = createFileRoute("/pergolas-riyadh")({
-  head: () => pageHead(service.path, `${service.title} | ${site.name}`, service.description),
+  head: () => pageHead(service.path, `${service.title} | ${site.name}`, service.metaDescription),
   component: Page,
 });
 function Page() {

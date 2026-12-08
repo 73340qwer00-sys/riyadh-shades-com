@@ -10,7 +10,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = getBlogPost(params.slug);
     const path = `/blog/${params.slug}` as `/${string}`;
     return post
-      ? pageHead(path, `${post.title} | ${site.name}`, post.excerpt)
+      ? pageHead(path, `${post.title} | ${site.name}`, post.metaDescription)
       : pageHead(path, `المقال غير موجود | ${site.name}`, "المقال المطلوب غير متوفر.");
   },
   component: BlogPostPage,

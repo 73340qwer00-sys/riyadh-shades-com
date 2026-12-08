@@ -32,4 +32,5 @@
 - [x] Set homepage search description to: توريد وتركيب سندويتش بنل للغرف والملاحق والمستودعات
 - [x] Set homepage search title to the user's requested sandwich panel wording without changing the business identity
 - [x] Add a top announcement strip (خط عرض) carrying the business name instead of the sandwich panel wording
-- [x] Change the bold header name to «مضلات سواتر الرياض»
+- [x] Set the bold header name to «مظلات سواتر الرياض» and keep one source for it in src/lib/site.ts
+- [x] Give every public page a unique title and meta description and correct the workshop address wording

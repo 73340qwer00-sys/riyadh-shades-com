@@ -13,7 +13,7 @@ export const Route = createFileRoute("/sandwich-panel-riyadh")({
     pageHead(
       "/sandwich-panel-riyadh",
       `${service.title} | غرف وأسقف وممرات | ${site.name}`,
-      `تركيب سندويتش بنل في الرياض للغرف والملاحق والأسقف والأكشاك وتقفيل الممرات. تعرّف على الاستخدامات والمزايا وشاهد أعمالنا واطلب عرض سعر على ${site.phone}.`,
+      service.metaDescription,
     ),
   component: SandwichPanelPage,
 });

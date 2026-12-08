@@ -7,7 +7,7 @@ import { onConsentChange, readChoice } from "@/lib/consent";
 import { refuseAdvertising } from "@/lib/google-ads";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => pageHead("/privacy", `سياسة الخصوصية | ${site.name}`, "سياسة خصوصية الموقع وقياس الإعلانات وخيار إيقاف تتبع إعلانات قوقل."),
+  head: () => pageHead("/privacy", `سياسة الخصوصية | ${site.name}`, "سياسة خصوصية موقع مظلات سواتر الرياض: كيف نقيس زيارات إعلانات قوقل، وكيف يوقف زائر الموقع في الرياض تتبع الإعلانات في أي وقت."),
   component: PrivacyPage,
 });
 

@@ -137,6 +137,8 @@ export const serviceSectionPhotos = {
 
 export const sandwichPanelService = {
   title: "سندويتش بنل في الرياض",
+  metaDescription:
+    "سندويتش بنل في الرياض لغرف وملاحق وأسقف وأكشاك وتقفيل ممرات، مع عزل حراري وتركيب عملي ومواصفات تُحدَّد بعد معاينة المشروع معنا.",
   introduction:
     "تنفيذ غرف وأسقف وتقفيل ممرات بالسندويتش بنل، حسب مقاسات الموقع وطبيعة الاستخدام، للمنازل والمنشآت في الرياض.",
   uses: [
@@ -549,6 +551,8 @@ export const gallery: {
 export const servicePages = [
   {
     path: "/shades-riyadh",
+    metaDescription:
+      "تركيب مظلات في الرياض للمداخل والأحواش والساحات، بتصاميم وخامات تختارها بعد معاينة الموقع ورفع المقاسات وتحديد طريقة التثبيت.",
     title: "تركيب مظلات الرياض",
     category: "مظلات سيارات",
     img: csCourt.url,
@@ -563,6 +567,8 @@ export const servicePages = [
   },
   {
     path: "/car-shades-riyadh",
+    metaDescription:
+      "مظلات سيارات في الرياض تغطي المواقف المنزلية ومواقف المنشآت، بتصاميم كابولي ومقوسة وقماش تراعي حركة الدخول والخروج والمساحة.",
     title: "مظلات سيارات الرياض",
     category: "مظلات سيارات",
     img: csBeige.url,
@@ -577,6 +583,8 @@ export const servicePages = [
   },
   {
     path: "/school-shades-riyadh",
+    metaDescription:
+      "مظلات مدارس في الرياض لتظليل الساحات والملاعب والممرات، بتصاميم تُختار بحسب مساحة المنشأة ومناطق حركة الطلاب ومتطلبات الإدارة.",
     title: "مظلات مدارس الرياض",
     category: "مظلات مدارس",
     img: school1.url,
@@ -591,6 +599,8 @@ export const servicePages = [
   },
   {
     path: "/lexan-shades-riyadh",
+    metaDescription:
+      "مظلات لكسان في الرياض للممرات والمداخل والأحواش، بألواح لكسان وهياكل حديد وميول تصريف مناسبة لشكل المساحة وطبيعة الاستخدام.",
     title: "مظلات لكسان الرياض",
     category: "مظلات لكسان",
     img: lexan1.url,
@@ -604,6 +614,8 @@ export const servicePages = [
   },
   {
     path: "/screens-riyadh",
+    metaDescription:
+      "تركيب سواتر في الرياض للأسوار والأحواش والأسطح، بخامات وتصاميم وألوان تتناسق مع واجهة المبنى وتُحدَّد بعد معاينة موقع التثبيت.",
     title: "تركيب سواتر الرياض",
     category: "سواتر",
     img: scrCream.url,
@@ -618,6 +630,8 @@ export const servicePages = [
   },
   {
     path: "/pergolas-riyadh",
+    metaDescription:
+      "برجولات حدائق في الرياض للجلسات الخارجية والأحواش، بهياكل حديد وشرائح وتكسيات خشبية تُختار بحسب مساحة الجلسة واتجاه التظليل.",
     title: "برجولات حدائق الرياض",
     category: "برجولات",
     img: pgWoodWall.url,
@@ -631,6 +645,8 @@ export const servicePages = [
   },
   {
     path: "/hangars-riyadh",
+    metaDescription:
+      "هناجر ومستودعات في الرياض بهياكل حديد وتغطيات تصلح للمخازن والمنشآت، تُحدَّد مواصفاتها بحسب المساحة ومتطلبات الاستخدام والتركيب.",
     title: "هناجر ومستودعات الرياض",
     category: "هناجر",
     img: hgWide.url,
@@ -645,6 +661,8 @@ export const servicePages = [
   },
   {
     path: "/tents-riyadh",
+    metaDescription:
+      "بيوت شعر وخيام في الرياض للجلسات والاستراحات، بمقاسات وتقسيمات وتشطيبات داخلية تختارها بحسب المساحة وطبيعة الاستخدام المطلوبة.",
     title: "خيام وبيوت شعر الرياض",
     category: "خيام وبيوت شعر",
     img: tent4.url,
@@ -659,6 +677,8 @@ export const servicePages = [
   },
   {
     path: "/fences-riyadh",
+    metaDescription:
+      "شبوك زراعية في الرياض لتسوير الأراضي والمزارع، مع تحديد مسار الشبك والارتفاع والأعمدة والبوابات ومواقعها قبل بدء التنفيذ.",
     title: "شبوك زراعية الرياض",
     category: "شبوك زراعية",
     img: fence4.url,
