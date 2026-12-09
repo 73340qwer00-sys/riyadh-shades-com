@@ -116,6 +116,9 @@ export function SiteHeader() {
                   {s.title.replace(" الرياض", "")}
                 </Link>
               ))}
+              <Link to="/roof-insulation-riyadh" className="block px-3 py-3 text-sm hover:text-gold">
+                عزل اسطح الرياض
+              </Link>
               <Link to="/about" className="block px-3 py-3 text-sm hover:text-gold">
                 من نحن
               </Link>
@@ -166,6 +169,13 @@ export function SiteHeader() {
             className="block py-3 text-sm font-bold"
           >
             تركيب سندويتش بنل
+          </Link>
+          <Link
+            to="/roof-insulation-riyadh"
+            onClick={() => setOpen(false)}
+            className="block py-3 text-sm font-bold"
+          >
+            عزل اسطح الرياض
           </Link>
           <Link to="/blog" onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
             المدونة
@@ -234,6 +244,9 @@ export function SiteFooter() {
             ))}
             <Link to="/sandwich-panel-riyadh" className="block text-sm hover:text-gold">
               تركيب سندويتش بنل
+            </Link>
+            <Link to="/roof-insulation-riyadh" className="block text-sm text-brand-ink/80 hover:text-gold">
+              عزل اسطح الرياض
             </Link>
             <Link to="/blog" className="block text-sm hover:text-gold">
               المدونة

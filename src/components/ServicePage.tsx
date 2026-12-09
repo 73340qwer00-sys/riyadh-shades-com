@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { WorkPhotoCard } from "@/components/WorkPhotoCard";
 import { ArrowLeft, Check, MessageCircle, Phone } from "lucide-react";
-import { gallery, servicePages } from "@/lib/services";
+import { gallery, serviceDistrictsNote, servicePages } from "@/lib/services";
 import { site } from "@/lib/site";
 
 export function ServicePage({ service }: { service: (typeof servicePages)[number] }) {
@@ -96,6 +96,25 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
           </ul>
         </aside>
       </section>
+      <section className="mx-auto max-w-6xl px-5 py-12">
+        <h2 className="text-2xl font-bold text-primary">أسئلة شائعة عن {service.title}</h2>
+        <div className="mt-7 grid gap-6 sm:grid-cols-2">
+          {service.faq.map((item) => (
+            <article key={item.q} className="border-t border-border pt-4">
+              <h3 className="text-lg font-bold leading-8">{item.q}</h3>
+              <p className="mt-2 text-sm leading-8 text-muted-foreground">{item.a}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="border-y border-border bg-secondary py-10">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="text-xl font-bold text-primary">نخدم أحياء الرياض</h2>
+          <p className="mt-4 max-w-3xl text-sm leading-8 text-muted-foreground">
+            {serviceDistrictsNote}
+          </p>
+        </div>
+      </section>
       {photos.length > 0 && (
         <section className="bg-secondary py-14">
           <div className="mx-auto max-w-6xl px-5">
@@ -120,6 +139,12 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
       )}
       <section className="bg-primary px-5 py-12 text-center text-primary-foreground">
         <h2 className="text-2xl font-bold">للاستفسار عن {service.title}</h2>
+        <p className="mt-4 text-sm text-primary-foreground/85">
+          معاينة وعرض سعر مجاني — واتساب واتصال:{" "}
+          <a dir="ltr" href={`tel:${site.phone}`} className="font-bold text-gold">
+            {site.phone}
+          </a>
+        </p>
         <Button asChild size="lg" className="mt-6 bg-gold text-gold-foreground hover:bg-gold/90">
           <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(service.title)}`}>
             <MessageCircle />

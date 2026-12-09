@@ -330,6 +330,23 @@ function Services() {
             </div>
           </article>
         </div>
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-md border border-border bg-card px-6 py-6 text-center md:flex-row md:text-right">
+          <div>
+            <h3 className="text-lg font-bold leading-8 text-primary">
+              <Link to="/roof-insulation-riyadh">عزل اسطح الرياض</Link>
+            </h3>
+            <p className="mt-2 text-sm leading-7 text-muted-foreground">
+              شركة عزل اسطح الرياض للعزل المائي والحراري، مع معاينة مجانية وتحديد النوع المناسب
+              للسطح.
+            </p>
+          </div>
+          <Button asChild className="shrink-0 bg-gold text-gold-foreground hover:bg-gold/90">
+            <Link to="/roof-insulation-riyadh">
+              تفاصيل الخدمة
+              <ArrowLeft />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -394,6 +411,11 @@ function Gallery({
           <WorkPhotoCard key={work.img} work={work} />
         ))}
       </div>
+      {items.length === 0 && (
+        <p className="text-center text-sm leading-8 text-muted-foreground">
+          لا توجد صور لهذا التصنيف بعد. تواصل معنا عبر واتساب لإرسال صور أعمالك وإضافتها هنا.
+        </p>
+      )}
     </section>
   );
 }

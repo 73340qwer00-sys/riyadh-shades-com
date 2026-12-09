@@ -16,9 +16,14 @@ import { Route as CarShadesRiyadhRouteImport } from './routes/car-shades-riyadh'
 import { Route as FencesRiyadhRouteImport } from './routes/fences-riyadh'
 import { Route as HangarsRiyadhRouteImport } from './routes/hangars-riyadh'
 import { Route as LexanShadesRiyadhRouteImport } from './routes/lexan-shades-riyadh'
+import { Route as MaintenanceRiyadhRouteImport } from './routes/maintenance-riyadh'
+import { Route as OutdoorMajlisRiyadhRouteImport } from './routes/outdoor-majlis-riyadh'
 import { Route as PergolasRiyadhRouteImport } from './routes/pergolas-riyadh'
+import { Route as PoolShadesRiyadhRouteImport } from './routes/pool-shades-riyadh'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RoofInsulationRiyadhRouteImport } from './routes/roof-insulation-riyadh'
 import { Route as SandwichPanelRiyadhRouteImport } from './routes/sandwich-panel-riyadh'
+import { Route as SandwichPanelRoomsRiyadhRouteImport } from './routes/sandwich-panel-rooms-riyadh'
 import { Route as SchoolShadesRiyadhRouteImport } from './routes/school-shades-riyadh'
 import { Route as ScreensRiyadhRouteImport } from './routes/screens-riyadh'
 import { Route as ShadesRiyadhRouteImport } from './routes/shades-riyadh'
@@ -61,9 +66,24 @@ const LexanShadesRiyadhRoute = LexanShadesRiyadhRouteImport.update({
   path: '/lexan-shades-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaintenanceRiyadhRoute = MaintenanceRiyadhRouteImport.update({
+  id: '/maintenance-riyadh',
+  path: '/maintenance-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutdoorMajlisRiyadhRoute = OutdoorMajlisRiyadhRouteImport.update({
+  id: '/outdoor-majlis-riyadh',
+  path: '/outdoor-majlis-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PergolasRiyadhRoute = PergolasRiyadhRouteImport.update({
   id: '/pergolas-riyadh',
   path: '/pergolas-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoolShadesRiyadhRoute = PoolShadesRiyadhRouteImport.update({
+  id: '/pool-shades-riyadh',
+  path: '/pool-shades-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -71,11 +91,22 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoofInsulationRiyadhRoute = RoofInsulationRiyadhRouteImport.update({
+  id: '/roof-insulation-riyadh',
+  path: '/roof-insulation-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandwichPanelRiyadhRoute = SandwichPanelRiyadhRouteImport.update({
   id: '/sandwich-panel-riyadh',
   path: '/sandwich-panel-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SandwichPanelRoomsRiyadhRoute =
+  SandwichPanelRoomsRiyadhRouteImport.update({
+    id: '/sandwich-panel-rooms-riyadh',
+    path: '/sandwich-panel-rooms-riyadh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SchoolShadesRiyadhRoute = SchoolShadesRiyadhRouteImport.update({
   id: '/school-shades-riyadh',
   path: '/school-shades-riyadh',
@@ -115,9 +146,14 @@ export interface FileRoutesByFullPath {
   '/fences-riyadh': typeof FencesRiyadhRoute
   '/hangars-riyadh': typeof HangarsRiyadhRoute
   '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/maintenance-riyadh': typeof MaintenanceRiyadhRoute
+  '/outdoor-majlis-riyadh': typeof OutdoorMajlisRiyadhRoute
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
+  '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
@@ -133,9 +169,14 @@ export interface FileRoutesByTo {
   '/fences-riyadh': typeof FencesRiyadhRoute
   '/hangars-riyadh': typeof HangarsRiyadhRoute
   '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/maintenance-riyadh': typeof MaintenanceRiyadhRoute
+  '/outdoor-majlis-riyadh': typeof OutdoorMajlisRiyadhRoute
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
+  '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
@@ -152,9 +193,14 @@ export interface FileRoutesById {
   '/fences-riyadh': typeof FencesRiyadhRoute
   '/hangars-riyadh': typeof HangarsRiyadhRoute
   '/lexan-shades-riyadh': typeof LexanShadesRiyadhRoute
+  '/maintenance-riyadh': typeof MaintenanceRiyadhRoute
+  '/outdoor-majlis-riyadh': typeof OutdoorMajlisRiyadhRoute
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
+  '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
+  '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
@@ -172,9 +218,14 @@ export interface FileRouteTypes {
     | '/fences-riyadh'
     | '/hangars-riyadh'
     | '/lexan-shades-riyadh'
+    | '/maintenance-riyadh'
+    | '/outdoor-majlis-riyadh'
     | '/pergolas-riyadh'
+    | '/pool-shades-riyadh'
     | '/privacy'
+    | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
+    | '/sandwich-panel-rooms-riyadh'
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
@@ -190,9 +241,14 @@ export interface FileRouteTypes {
     | '/fences-riyadh'
     | '/hangars-riyadh'
     | '/lexan-shades-riyadh'
+    | '/maintenance-riyadh'
+    | '/outdoor-majlis-riyadh'
     | '/pergolas-riyadh'
+    | '/pool-shades-riyadh'
     | '/privacy'
+    | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
+    | '/sandwich-panel-rooms-riyadh'
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
@@ -208,9 +264,14 @@ export interface FileRouteTypes {
     | '/fences-riyadh'
     | '/hangars-riyadh'
     | '/lexan-shades-riyadh'
+    | '/maintenance-riyadh'
+    | '/outdoor-majlis-riyadh'
     | '/pergolas-riyadh'
+    | '/pool-shades-riyadh'
     | '/privacy'
+    | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
+    | '/sandwich-panel-rooms-riyadh'
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
@@ -227,9 +288,14 @@ export interface RootRouteChildren {
   FencesRiyadhRoute: typeof FencesRiyadhRoute
   HangarsRiyadhRoute: typeof HangarsRiyadhRoute
   LexanShadesRiyadhRoute: typeof LexanShadesRiyadhRoute
+  MaintenanceRiyadhRoute: typeof MaintenanceRiyadhRoute
+  OutdoorMajlisRiyadhRoute: typeof OutdoorMajlisRiyadhRoute
   PergolasRiyadhRoute: typeof PergolasRiyadhRoute
+  PoolShadesRiyadhRoute: typeof PoolShadesRiyadhRoute
   PrivacyRoute: typeof PrivacyRoute
+  RoofInsulationRiyadhRoute: typeof RoofInsulationRiyadhRoute
   SandwichPanelRiyadhRoute: typeof SandwichPanelRiyadhRoute
+  SandwichPanelRoomsRiyadhRoute: typeof SandwichPanelRoomsRiyadhRoute
   SchoolShadesRiyadhRoute: typeof SchoolShadesRiyadhRoute
   ScreensRiyadhRoute: typeof ScreensRiyadhRoute
   ShadesRiyadhRoute: typeof ShadesRiyadhRoute
@@ -289,11 +355,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LexanShadesRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maintenance-riyadh': {
+      id: '/maintenance-riyadh'
+      path: '/maintenance-riyadh'
+      fullPath: '/maintenance-riyadh'
+      preLoaderRoute: typeof MaintenanceRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outdoor-majlis-riyadh': {
+      id: '/outdoor-majlis-riyadh'
+      path: '/outdoor-majlis-riyadh'
+      fullPath: '/outdoor-majlis-riyadh'
+      preLoaderRoute: typeof OutdoorMajlisRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pergolas-riyadh': {
       id: '/pergolas-riyadh'
       path: '/pergolas-riyadh'
       fullPath: '/pergolas-riyadh'
       preLoaderRoute: typeof PergolasRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pool-shades-riyadh': {
+      id: '/pool-shades-riyadh'
+      path: '/pool-shades-riyadh'
+      fullPath: '/pool-shades-riyadh'
+      preLoaderRoute: typeof PoolShadesRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -303,11 +390,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roof-insulation-riyadh': {
+      id: '/roof-insulation-riyadh'
+      path: '/roof-insulation-riyadh'
+      fullPath: '/roof-insulation-riyadh'
+      preLoaderRoute: typeof RoofInsulationRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandwich-panel-riyadh': {
       id: '/sandwich-panel-riyadh'
       path: '/sandwich-panel-riyadh'
       fullPath: '/sandwich-panel-riyadh'
       preLoaderRoute: typeof SandwichPanelRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sandwich-panel-rooms-riyadh': {
+      id: '/sandwich-panel-rooms-riyadh'
+      path: '/sandwich-panel-rooms-riyadh'
+      fullPath: '/sandwich-panel-rooms-riyadh'
+      preLoaderRoute: typeof SandwichPanelRoomsRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/school-shades-riyadh': {
@@ -363,9 +464,14 @@ const rootRouteChildren: RootRouteChildren = {
   FencesRiyadhRoute: FencesRiyadhRoute,
   HangarsRiyadhRoute: HangarsRiyadhRoute,
   LexanShadesRiyadhRoute: LexanShadesRiyadhRoute,
+  MaintenanceRiyadhRoute: MaintenanceRiyadhRoute,
+  OutdoorMajlisRiyadhRoute: OutdoorMajlisRiyadhRoute,
   PergolasRiyadhRoute: PergolasRiyadhRoute,
+  PoolShadesRiyadhRoute: PoolShadesRiyadhRoute,
   PrivacyRoute: PrivacyRoute,
+  RoofInsulationRiyadhRoute: RoofInsulationRiyadhRoute,
   SandwichPanelRiyadhRoute: SandwichPanelRiyadhRoute,
+  SandwichPanelRoomsRiyadhRoute: SandwichPanelRoomsRiyadhRoute,
   SchoolShadesRiyadhRoute: SchoolShadesRiyadhRoute,
   ScreensRiyadhRoute: ScreensRiyadhRoute,
   ShadesRiyadhRoute: ShadesRiyadhRoute,
