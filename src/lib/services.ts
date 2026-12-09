@@ -746,7 +746,7 @@ export const gallery: {
     usage: "المخازن والمنشآت",
   },
   {
-    category: "سندويتش بنل",
+    category: "غرف ساندويتش بنل",
     title: "غرفة سندويتش بنل",
     img: spRoom.url,
     description: "غرفة بألواح سندويتش بنل مع فتحات حسب احتياج الاستخدام.",
@@ -787,7 +787,7 @@ export const gallery: {
     usage: "تغطية الغرف والملاحق",
   },
   {
-    category: "سندويتش بنل",
+    category: "غرف ساندويتش بنل",
     title: "غرفة ساندويتش بنل كاملة على السطح",
     img: "/images/sandwich-panel-rooftop-room.jpg",
     description:
