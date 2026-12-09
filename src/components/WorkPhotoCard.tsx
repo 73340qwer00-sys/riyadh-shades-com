@@ -9,7 +9,7 @@ export function WorkPhotoCard({ work }: { work: (typeof gallery)[number] }) {
       <div className="aspect-[4/3] overflow-hidden bg-secondary">
         <img
           src={work.img}
-          alt={work.title}
+          alt={work.alt ?? work.title}
           width={800}
           height={600}
           loading="lazy"
