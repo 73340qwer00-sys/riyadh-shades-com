@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
-import { gallery } from "@/lib/services";
+import { gallery, galleryCategoryLabel } from "@/lib/services";
 
 export function WorkPhotoCard({ work }: { work: (typeof gallery)[number] }) {
   return (
@@ -17,7 +17,7 @@ export function WorkPhotoCard({ work }: { work: (typeof gallery)[number] }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <span className="text-xs font-bold text-primary">{work.category}</span>
+        <span className="text-xs font-bold text-primary">{galleryCategoryLabel(work.category)}</span>
         <h3 className="mt-2 text-lg font-bold leading-8">{work.title}</h3>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{work.description}</p>
         <dl className="mb-5 mt-4 space-y-3 border-t border-border pt-4 text-sm leading-7">

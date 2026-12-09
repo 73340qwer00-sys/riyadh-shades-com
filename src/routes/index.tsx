@@ -25,6 +25,7 @@ import {
   slides,
   gallery,
   galleryCategories,
+  galleryCategoryLabel,
   type GalleryCategory,
   serviceSectionPhotos,
   servicePages,
@@ -398,7 +399,7 @@ function Gallery({
             onClick={() => setCat(category)}
             className={`h-auto rounded-sm px-4 py-2 text-xs font-bold leading-6 ${cat === category ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground"}`}
           >
-            {category}
+            {galleryCategoryLabel(category)}
           </Button>
         ))}
       </div>

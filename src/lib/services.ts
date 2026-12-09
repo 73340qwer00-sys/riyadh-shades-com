@@ -253,6 +253,13 @@ export const galleryCategories = [
 ] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
+// الأسماء الظاهرة في معرض الأعمال — المفتاح الداخلي يبقى كما هو حتى لا تتغير روابط الفلترة أو بيانات الصور.
+const galleryCategoryNames: Record<string, string> = {
+  "سندويتش بنل": "سندويتش بنل — أسقف وتقفيل",
+  "غرف ساندويتش بنل": "غرف سندويتش بنل جاهزة",
+};
+export const galleryCategoryLabel = (category: string) => galleryCategoryNames[category] ?? category;
+
 // لإضافة صورة أعمال: أضف سطراً واحداً بهذه الصيغة داخل المصفوفة، واختر التصنيف من galleryCategories أعلاه.
 // { category: "المجالس الخارجية والزجاجية", title: "عنوان العمل", img: "/images/اسم-الصورة.jpg", description: "سطر تفصيل واحد عن العمل.", material: "الخامة", usage: "الاستخدام" },
 export const gallery: {
