@@ -4,6 +4,7 @@ import { Menu, X, Phone, MessageCircle, MapPin, ArrowLeft, ChevronDown } from "l
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { servicePages } from "@/lib/services";
+import { VisitorStats } from "@/components/VisitorStats";
 import logo from "@/assets/riyadh-shades-logo.png.asset.json";
 
 export function SiteBanner() {
@@ -13,8 +14,16 @@ export function SiteBanner() {
         <div className="min-w-0 flex-1 overflow-hidden">
           <div className="flex w-max animate-marquee">
             {[false, true].map((hidden) => (
-              <div key={String(hidden)} aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-6 px-3">
-                {[site.name, ...site.banner.services].map((item) => <span key={item} className="whitespace-nowrap">{item}</span>)}
+              <div
+                key={String(hidden)}
+                aria-hidden={hidden || undefined}
+                className="flex shrink-0 items-center gap-6 px-3"
+              >
+                {[site.name, ...site.banner.services].map((item) => (
+                  <span key={item} className="whitespace-nowrap">
+                    {item}
+                  </span>
+                ))}
               </div>
             ))}
           </div>
@@ -260,7 +269,11 @@ export function SiteFooter() {
           </div>
         </div>
         <div>
-          <h3 className="mb-5 text-xl font-bold">اتصل بنا</h3>
+          <VisitorStats />
+          <h3 className="mb-5 flex items-center gap-3 text-xl font-bold">
+            <span aria-hidden="true" className="h-6 w-1 shrink-0 bg-gold" />
+            اتصل بنا
+          </h3>
           <div className="space-y-5 text-sm">
             <p className="flex items-start gap-3 leading-7">
               <MapPin className="mt-1 size-4 shrink-0 text-gold" />
@@ -292,7 +305,10 @@ export function SiteFooter() {
 
 export function FloatingContact() {
   return (
-    <div aria-label="التواصل المباشر" className="floating-contact fixed left-4 z-50 flex flex-col gap-3">
+    <div
+      aria-label="التواصل المباشر"
+      className="floating-contact fixed left-4 z-50 flex flex-col gap-3"
+    >
       <Button
         asChild
         variant="contactCall"
@@ -301,7 +317,12 @@ export function FloatingContact() {
       >
         <a href={`tel:${site.phone}`} aria-label="اتصال" title="اتصل بنا">
           <Phone aria-hidden="true" strokeWidth={1.8} />
-          <span aria-hidden="true" className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-md border border-border bg-background px-3 py-2 text-xs font-bold text-foreground opacity-0 shadow-service transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">اتصل بنا</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-md border border-border bg-background px-3 py-2 text-xs font-bold text-foreground opacity-0 shadow-service transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+          >
+            اتصل بنا
+          </span>
         </a>
       </Button>
       <Button
@@ -314,7 +335,12 @@ export function FloatingContact() {
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.46 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.8 1.48h.01C18.65 23.84 24 18.48 24 11.9a11.85 11.85 0 0 0-3.48-8.42ZM12.05 21.82a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.48 4.46-9.94 9.95-9.94a9.88 9.88 0 0 1 7.03 2.91A9.88 9.88 0 0 1 22.02 12c0 5.48-4.46 9.82-9.97 9.82Zm5.45-7.45c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.8-1.49-1.79-1.66-2.09-.18-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.62-.93-2.22-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
           </svg>
-          <span aria-hidden="true" className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-md border border-border bg-background px-3 py-2 text-xs font-bold text-foreground opacity-0 shadow-service transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">تواصل عبر واتساب</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-md border border-border bg-background px-3 py-2 text-xs font-bold text-foreground opacity-0 shadow-service transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+          >
+            تواصل عبر واتساب
+          </span>
         </a>
       </Button>
     </div>

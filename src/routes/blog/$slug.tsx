@@ -44,6 +44,8 @@ function BlogPostPage() {
             <Link to="/blog" className="hover:text-gold">
               المدونة
             </Link>
+            <span className="mx-3">/</span>
+            <span>{post.category}</span>
           </nav>
           <h1 className="mt-5 text-3xl font-black leading-relaxed md:text-4xl">{post.title}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-5 text-sm text-hero-muted">
@@ -87,11 +89,20 @@ function BlogPostPage() {
           ))}
         </div>
 
-        <div className="mt-12 border-t border-border pt-8">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-primary">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 text-sm font-bold text-primary"
+          >
             <ArrowLeft className="size-4 rotate-180" />
             العودة إلى المدونة
           </Link>
+          <Button asChild variant="outline">
+            <Link to={post.servicePath}>
+              تصفح خدمة {post.serviceLabel}
+              <ArrowLeft />
+            </Link>
+          </Button>
         </div>
       </section>
 

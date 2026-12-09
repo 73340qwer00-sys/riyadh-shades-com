@@ -106,8 +106,8 @@ function SandwichPanelPage() {
           من <span className="text-primary">تنفيذنا</span> في الرياض
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          نماذج من أعمال الساندويتش بنل المنفذة داخل الرياض، بغرف وأسقف ومظلات تُحدَّد
-          مواصفاتها بحسب الموقع وطبيعة الاستخدام.
+          نماذج من أعمال الساندويتش بنل المنفذة داخل الرياض، بغرف وأسقف ومظلات تُحدَّد مواصفاتها بحسب
+          الموقع وطبيعة الاستخدام.
         </p>
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6">
           {service.projects.map((project) => (

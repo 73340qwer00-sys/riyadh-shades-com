@@ -9,7 +9,9 @@ import { routeTree } from "@/routeTree.gen";
 describe("App routing", () => {
   it("matches the independent sandwich panel service page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/sandwich-panel-riyadh").at(-1)?.routeId).toBe("/sandwich-panel-riyadh");
+    expect(router.matchRoutes("/sandwich-panel-riyadh").at(-1)?.routeId).toBe(
+      "/sandwich-panel-riyadh",
+    );
   });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
