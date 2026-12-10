@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteBanner, SiteHeader, SiteFooter, FloatingContact } from "../components/SiteLayout";
 import { site } from "@/lib/site";
 import consentDefaults from "@/lib/consent-defaults.js?raw";
+import analyticsSnippet from "@/lib/analytics-snippet.js?raw";
+import { startAnalyticsTracking } from "@/lib/analytics";
 import { startGoogleAds } from "@/lib/google-ads";
 
 function NotFoundComponent() {
@@ -77,7 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    scripts: [{ children: consentDefaults }],
+    scripts: [{ children: consentDefaults }, { children: analyticsSnippet }],
     // Page-specific metadata and canonicals belong to the content routes.
     meta: [
       { charSet: "utf-8" },
@@ -123,6 +125,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => startGoogleAds(), []);
+  useEffect(() => startAnalyticsTracking(), []);
 
   return (
     <QueryClientProvider client={queryClient}>
