@@ -32,6 +32,13 @@ import {
   businessFeatures,
 } from "@/lib/services";
 
+const galleryServiceLinks: Partial<
+  Record<GalleryCategory, { to: "/tile-roof-riyadh" | "/skylight-riyadh"; label: string }>
+> = {
+  "قرميد": { to: "/tile-roof-riyadh", label: "تفاصيل خدمة تركيب القرميد" },
+  "سكاي لايت": { to: "/skylight-riyadh", label: "تفاصيل خدمة تركيب السكاي لايت" },
+};
+
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { category?: GalleryCategory } => {
     const category = galleryCategories.find((category) => category === search["category"]);
@@ -387,6 +394,7 @@ function Gallery({
   setCat: (cat: GalleryCategory | "الكل") => void;
 }) {
   const items = cat === "الكل" ? gallery : gallery.filter((work) => work.category === cat);
+  const serviceLink = cat === "الكل" ? undefined : galleryServiceLinks[cat];
   return (
     <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-6 md:py-10">
       <SectionTitle title="معرض أعمالنا" text="صور الأعمال وتفاصيل الخامة والاستخدام." />
@@ -403,11 +411,11 @@ function Gallery({
           </Button>
         ))}
       </div>
-      {cat === "قرميد" && (
+      {serviceLink && (
         <div className="mb-8 text-center">
           <Button asChild variant="outline">
-            <Link to="/tile-roof-riyadh">
-              تفاصيل خدمة تركيب القرميد
+            <Link to={serviceLink.to}>
+              {serviceLink.label}
               <ArrowLeft />
             </Link>
           </Button>

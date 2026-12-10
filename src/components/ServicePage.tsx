@@ -6,10 +6,21 @@ import { gallery, serviceDistrictsNote, servicePages } from "@/lib/services";
 import { site } from "@/lib/site";
 
 const relatedServices = [
+  { to: "/skylight-riyadh", label: "تركيب سكاي لايت الرياض" },
   { to: "/tile-roof-riyadh", label: "تركيب قرميد أسطح الرياض" },
   { to: "/roof-insulation-riyadh", label: "عزل اسطح الرياض" },
+  { to: "/pergolas-riyadh", label: "تركيب برجولات الرياض" },
+  { to: "/hangars-riyadh", label: "مقاول هناجر الرياض" },
   { to: "/maintenance-riyadh", label: "خدمات الترميم والصيانة" },
 ] as const;
+
+const relatedPaths: string[] = [
+  "/skylight-riyadh",
+  "/tile-roof-riyadh",
+  "/pergolas-riyadh",
+  "/hangars-riyadh",
+  "/maintenance-riyadh",
+];
 
 export function ServicePage({ service }: { service: (typeof servicePages)[number] }) {
   const category = "category" in service ? service.category : undefined;
@@ -163,7 +174,7 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
           <p className="mt-4 max-w-3xl text-sm leading-8 text-muted-foreground">
             {serviceDistrictsNote}
           </p>
-          {(service.path === "/tile-roof-riyadh" || service.path === "/maintenance-riyadh") && (
+          {relatedPaths.includes(service.path) && (
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
               {relatedServices
                 .filter((item) => item.to !== service.path)

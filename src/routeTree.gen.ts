@@ -27,6 +27,7 @@ import { Route as SandwichPanelRoomsRiyadhRouteImport } from './routes/sandwich-
 import { Route as SchoolShadesRiyadhRouteImport } from './routes/school-shades-riyadh'
 import { Route as ScreensRiyadhRouteImport } from './routes/screens-riyadh'
 import { Route as ShadesRiyadhRouteImport } from './routes/shades-riyadh'
+import { Route as SkylightRiyadhRouteImport } from './routes/skylight-riyadh'
 import { Route as TentsRiyadhRouteImport } from './routes/tents-riyadh'
 import { Route as TileRoofRiyadhRouteImport } from './routes/tile-roof-riyadh'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -123,6 +124,11 @@ const ShadesRiyadhRoute = ShadesRiyadhRouteImport.update({
   path: '/shades-riyadh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SkylightRiyadhRoute = SkylightRiyadhRouteImport.update({
+  id: '/skylight-riyadh',
+  path: '/skylight-riyadh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TentsRiyadhRoute = TentsRiyadhRouteImport.update({
   id: '/tents-riyadh',
   path: '/tents-riyadh',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/skylight-riyadh': typeof SkylightRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
   '/tile-roof-riyadh': typeof TileRoofRiyadhRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/skylight-riyadh': typeof SkylightRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
   '/tile-roof-riyadh': typeof TileRoofRiyadhRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/school-shades-riyadh': typeof SchoolShadesRiyadhRoute
   '/screens-riyadh': typeof ScreensRiyadhRoute
   '/shades-riyadh': typeof ShadesRiyadhRoute
+  '/skylight-riyadh': typeof SkylightRiyadhRoute
   '/tents-riyadh': typeof TentsRiyadhRoute
   '/tile-roof-riyadh': typeof TileRoofRiyadhRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
+    | '/skylight-riyadh'
     | '/tents-riyadh'
     | '/tile-roof-riyadh'
     | '/blog/$slug'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
+    | '/skylight-riyadh'
     | '/tents-riyadh'
     | '/tile-roof-riyadh'
     | '/blog/$slug'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/school-shades-riyadh'
     | '/screens-riyadh'
     | '/shades-riyadh'
+    | '/skylight-riyadh'
     | '/tents-riyadh'
     | '/tile-roof-riyadh'
     | '/blog/$slug'
@@ -311,6 +323,7 @@ export interface RootRouteChildren {
   SchoolShadesRiyadhRoute: typeof SchoolShadesRiyadhRoute
   ScreensRiyadhRoute: typeof ScreensRiyadhRoute
   ShadesRiyadhRoute: typeof ShadesRiyadhRoute
+  SkylightRiyadhRoute: typeof SkylightRiyadhRoute
   TentsRiyadhRoute: typeof TentsRiyadhRoute
   TileRoofRiyadhRoute: typeof TileRoofRiyadhRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShadesRiyadhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/skylight-riyadh': {
+      id: '/skylight-riyadh'
+      path: '/skylight-riyadh'
+      fullPath: '/skylight-riyadh'
+      preLoaderRoute: typeof SkylightRiyadhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tents-riyadh': {
       id: '/tents-riyadh'
       path: '/tents-riyadh'
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   SchoolShadesRiyadhRoute: SchoolShadesRiyadhRoute,
   ScreensRiyadhRoute: ScreensRiyadhRoute,
   ShadesRiyadhRoute: ShadesRiyadhRoute,
+  SkylightRiyadhRoute: SkylightRiyadhRoute,
   TentsRiyadhRoute: TentsRiyadhRoute,
   TileRoofRiyadhRoute: TileRoofRiyadhRoute,
   BlogSlugRoute: BlogSlugRoute,

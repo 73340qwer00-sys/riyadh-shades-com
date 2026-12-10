@@ -30,7 +30,8 @@ export type ServiceRoutePath =
   | "/maintenance-riyadh"
   | "/pool-shades-riyadh"
   | "/sandwich-panel-riyadh"
-  | "/tile-roof-riyadh";
+  | "/tile-roof-riyadh"
+  | "/skylight-riyadh";
 
 export type BlogPost = {
   slug: string;
