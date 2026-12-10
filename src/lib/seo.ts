@@ -7,7 +7,7 @@ export function pageHead(
   image?: string,
 ) {
   const url = `${site.url}${path === "/" ? "/" : path}`;
-  const imageUrl = image ? `${site.url}${image}` : undefined;
+  const imageUrl = `${site.url}${image ?? "/images/logo.png"}`;
   return {
     meta: [
       { title },
@@ -20,12 +20,8 @@ export function pageHead(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      ...(imageUrl
-        ? [
-            { property: "og:image", content: imageUrl },
-            { name: "twitter:image", content: imageUrl },
-          ]
-        : []),
+      { property: "og:image", content: imageUrl },
+      { name: "twitter:image", content: imageUrl },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -39,6 +35,8 @@ export function businessStructuredData() {
     name: site.name,
     description: site.tagline,
     url: `${site.url}/`,
+    logo: `${site.url}/images/logo.png`,
+    image: `${site.url}/images/logo.png`,
     telephone: `+${site.whatsapp}`,
     address: {
       "@type": "PostalAddress",

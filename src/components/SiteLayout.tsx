@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { servicePages } from "@/lib/services";
 import { VisitorStats } from "@/components/VisitorStats";
-import logo from "@/assets/riyadh-shades-logo.png.asset.json";
 
 export function SiteBanner() {
   return (
@@ -60,11 +59,11 @@ export function SiteHeader() {
           className="brand-wedge flex min-w-0 shrink-0 items-center gap-2 bg-background py-3 pr-4 pl-7 text-foreground md:pr-5 md:pl-10"
         >
           <img
-            src={logo.url}
-            alt={`شعار ${site.name}`}
-            width={52}
-            height={52}
-            className="size-11 shrink-0 object-contain md:size-12"
+            src="/images/logo-160.png"
+            alt="مظلات سواتر الرياض"
+            width={224}
+            height={160}
+            className="h-[52px] w-auto shrink-0 object-contain md:h-14"
           />
           <span className="leading-tight">
             <span className="block text-sm font-black text-primary md:text-base">
