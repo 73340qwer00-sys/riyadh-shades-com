@@ -403,6 +403,16 @@ function Gallery({
           </Button>
         ))}
       </div>
+      {cat === "قرميد" && (
+        <div className="mb-8 text-center">
+          <Button asChild variant="outline">
+            <Link to="/tile-roof-riyadh">
+              تفاصيل خدمة تركيب القرميد
+              <ArrowLeft />
+            </Link>
+          </Button>
+        </div>
+      )}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((work) => (
           <WorkPhotoCard key={work.img} work={work} />

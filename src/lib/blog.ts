@@ -29,7 +29,8 @@ export type ServiceRoutePath =
   | "/sandwich-panel-rooms-riyadh"
   | "/maintenance-riyadh"
   | "/pool-shades-riyadh"
-  | "/sandwich-panel-riyadh";
+  | "/sandwich-panel-riyadh"
+  | "/tile-roof-riyadh";
 
 export type BlogPost = {
   slug: string;

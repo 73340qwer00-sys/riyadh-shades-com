@@ -122,6 +122,13 @@ function RoofInsulationPage() {
       <section className="mx-auto max-w-6xl px-5 py-12">
         <h2 className="text-xl font-bold text-primary">نخدم أحياء الرياض</h2>
         <p className="mt-4 max-w-3xl text-sm leading-8 text-muted-foreground">{serviceDistrictsNote}</p>
+        <p className="mt-4 text-sm font-bold leading-8">
+          تحتاج سطحاً جديداً بعد العزل؟{" "}
+          <Link to="/tile-roof-riyadh" className="text-primary underline">
+            تركيب قرميد أسطح الرياض
+          </Link>{" "}
+          — ننفذ العزل ثم القرميد في نفس المشروع.
+        </p>
         <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
           <MapPin className="size-4 text-primary" aria-hidden="true" />
           {site.locationLabel}

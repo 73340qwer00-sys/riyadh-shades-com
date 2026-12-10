@@ -5,6 +5,12 @@ import { ArrowLeft, Check, MessageCircle, Phone } from "lucide-react";
 import { gallery, serviceDistrictsNote, servicePages } from "@/lib/services";
 import { site } from "@/lib/site";
 
+const relatedServices = [
+  { to: "/tile-roof-riyadh", label: "تركيب قرميد أسطح الرياض" },
+  { to: "/roof-insulation-riyadh", label: "عزل اسطح الرياض" },
+  { to: "/maintenance-riyadh", label: "خدمات الترميم والصيانة" },
+] as const;
+
 export function ServicePage({ service }: { service: (typeof servicePages)[number] }) {
   const category = "category" in service ? service.category : undefined;
   const photos = category ? gallery.filter((photo) => photo.category === category) : [];
@@ -96,6 +102,50 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
           </ul>
         </aside>
       </section>
+      {"steps" in service && (
+        <section className="border-t border-border bg-card py-12">
+          <div className="mx-auto max-w-6xl px-5">
+            <h2 className="text-2xl font-bold text-primary">خطوات التنفيذ</h2>
+            <ol className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {service.steps.map((step, index) => (
+                <li key={step} className="border-t border-border pt-4">
+                  <span className="text-sm font-bold text-primary">{index + 1}</span>
+                  <p className="mt-2 text-sm leading-8 text-muted-foreground">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+      {"prices" in service && (
+        <section className="mx-auto max-w-6xl px-5 py-12">
+          <h2 className="text-2xl font-bold text-primary">أسعار تقديرية</h2>
+          <p className="mt-3 text-sm leading-8 text-muted-foreground">
+            الأسعار التالية تقديرية وتتغير حسب المساحة والموقع وحالة السطح. السعر النهائي يظهر في
+            عرض السعر بعد المعاينة.
+          </p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full border-collapse text-right text-sm">
+              <thead>
+                <tr className="bg-secondary">
+                  <th className="border border-border px-4 py-3 font-bold">البند</th>
+                  <th className="border border-border px-4 py-3 font-bold">السعر التقديري</th>
+                </tr>
+              </thead>
+              <tbody>
+                {service.prices.map((row) => (
+                  <tr key={row.item}>
+                    <td className="border border-border px-4 py-3">{row.item}</td>
+                    <td className="border border-border px-4 py-3 text-muted-foreground">
+                      {row.price}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       <section className="mx-auto max-w-6xl px-5 py-12">
         <h2 className="text-2xl font-bold text-primary">أسئلة شائعة عن {service.title}</h2>
         <div className="mt-7 grid gap-6 sm:grid-cols-2">
@@ -113,6 +163,17 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
           <p className="mt-4 max-w-3xl text-sm leading-8 text-muted-foreground">
             {serviceDistrictsNote}
           </p>
+          {(service.path === "/tile-roof-riyadh" || service.path === "/maintenance-riyadh") && (
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+              {relatedServices
+                .filter((item) => item.to !== service.path)
+                .map((item) => (
+                  <Link key={item.to} to={item.to} className="text-primary underline">
+                    {item.label}
+                  </Link>
+                ))}
+            </div>
+          )}
         </div>
       </section>
       {photos.length > 0 && (

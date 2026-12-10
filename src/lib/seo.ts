@@ -1,7 +1,13 @@
 import { site } from "@/lib/site";
 
-export function pageHead(path: `/${string}`, title: string, description: string) {
+export function pageHead(
+  path: `/${string}`,
+  title: string,
+  description: string,
+  image?: string,
+) {
   const url = `${site.url}${path === "/" ? "/" : path}`;
+  const imageUrl = image ? `${site.url}${image}` : undefined;
   return {
     meta: [
       { title },
@@ -14,6 +20,12 @@ export function pageHead(path: `/${string}`, title: string, description: string)
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      ...(imageUrl
+        ? [
+            { property: "og:image", content: imageUrl },
+            { name: "twitter:image", content: imageUrl },
+          ]
+        : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
