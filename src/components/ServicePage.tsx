@@ -128,33 +128,9 @@ export function ServicePage({ service }: { service: (typeof servicePages)[number
           </div>
         </section>
       )}
-      {"prices" in service && (
+      {"pricingNote" in service && (
         <section className="mx-auto max-w-6xl px-5 py-12">
-          <h2 className="text-2xl font-bold text-primary">أسعار تقديرية</h2>
-          <p className="mt-3 text-sm leading-8 text-muted-foreground">
-            الأسعار التالية تقديرية وتتغير حسب المساحة والموقع وحالة السطح. السعر النهائي يظهر في
-            عرض السعر بعد المعاينة.
-          </p>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full border-collapse text-right text-sm">
-              <thead>
-                <tr className="bg-secondary">
-                  <th className="border border-border px-4 py-3 font-bold">البند</th>
-                  <th className="border border-border px-4 py-3 font-bold">السعر التقديري</th>
-                </tr>
-              </thead>
-              <tbody>
-                {service.prices.map((row) => (
-                  <tr key={row.item}>
-                    <td className="border border-border px-4 py-3">{row.item}</td>
-                    <td className="border border-border px-4 py-3 text-muted-foreground">
-                      {row.price}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p className="text-sm leading-8 text-muted-foreground">{service.pricingNote}</p>
         </section>
       )}
       <section className="mx-auto max-w-6xl px-5 py-12">
