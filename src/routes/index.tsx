@@ -32,6 +32,8 @@ import {
   businessFeatures,
 } from "@/lib/services";
 
+const GALLERY_PREVIEW_COUNT = 8;
+
 const galleryServiceLinks: Partial<
   Record<GalleryCategory, { to: "/tile-roof-riyadh" | "/skylight-riyadh"; label: string }>
 > = {
@@ -53,11 +55,11 @@ export const Route = createFileRoute("/")({
 
 function SectionTitle({ title, text }: { title: string; text?: string }) {
   return (
-    <div className="mb-9 text-center">
+    <div className="mb-6 text-center">
       <h2 className="text-2xl font-black leading-relaxed text-primary md:text-3xl">{title}</h2>
-      <span className="mx-auto mt-4 block h-0.5 w-12 bg-gold" />
+      <span className="mx-auto mt-3 block h-0.5 w-12 bg-gold" />
       {text && (
-        <p className="mx-auto mt-5 max-w-3xl text-sm leading-8 text-muted-foreground md:text-base">
+        <p className="mx-auto mt-3 max-w-3xl text-sm leading-7 text-muted-foreground md:text-base">
           {text}
         </p>
       )}
@@ -196,7 +198,7 @@ function Introduction() {
               text: "اهتمام وتواصل مباشر من المعاينة وحتى التركيب",
             },
           ].map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex items-center gap-4 px-6 py-6 md:px-10">
+            <div key={title} className="flex items-center gap-4 px-6 py-5 md:px-10">
               <Icon className="size-9 shrink-0 text-gold" />
               <div>
                 <h2 className="text-lg font-bold">{title}</h2>
@@ -206,8 +208,8 @@ function Introduction() {
           ))}
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-5 py-10 md:py-14">
-        <div className="grid items-center gap-9 md:grid-cols-[1.05fr_1fr]">
+      <section className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+        <div className="grid items-center gap-7 md:grid-cols-[1.05fr_1fr]">
           <div>
             <h2 className="text-2xl font-black leading-relaxed text-primary md:text-3xl">
               {site.name}
@@ -261,20 +263,20 @@ function Introduction() {
 
 function Services() {
   return (
-    <section id="services" className="scroll-mt-28 py-10 md:py-14">
+    <section id="services" className="scroll-mt-28 py-8 md:py-10">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="service-heading mb-7 px-6 py-7 text-center">
+        <div className="service-heading mb-6 px-6 py-6 text-center">
           <h2 className="text-2xl font-black md:text-3xl">خدماتنا المميزة</h2>
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-8 text-brand-ink/85">
             تركيب المظلات والسواتر والبرجولات والهناجر والسندويتش بنل والخيام والشبوك؛ خيارات متنوعة
             للمنازل والمنشآت في الرياض.
           </p>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {servicePages.map((service) => (
             <article
               key={service.path}
-              className="service-tile group overflow-hidden rounded-md bg-card"
+              className="service-tile group flex h-full flex-col overflow-hidden rounded-md bg-card"
             >
               <Link
                 to={service.path}
@@ -290,17 +292,17 @@ function Services() {
                   className="h-full w-full object-cover"
                 />
               </Link>
-              <div className="px-5 py-5 text-center">
-                <h3 className="text-lg font-bold leading-8 text-primary">
+              <div className="flex flex-1 flex-col px-4 py-4 text-center">
+                <h3 className="text-base font-bold leading-7 text-primary">
                   <Link to={service.path}>{service.title}</Link>
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {service.description}
                 </p>
                 {"illustration" in service && (
-                  <p className="mt-2 text-xs text-muted-foreground">صورة توضيحية للخدمة</p>
+                  <p className="mt-1 text-xs text-muted-foreground">صورة توضيحية للخدمة</p>
                 )}
-                <Button asChild className="mt-5 bg-gold text-gold-foreground hover:bg-gold/90">
+                <Button asChild className="mt-auto self-center bg-gold text-gold-foreground hover:bg-gold/90">
                   <Link to={service.path}>
                     عرض المزيد
                     <ArrowLeft />
@@ -309,7 +311,7 @@ function Services() {
               </div>
             </article>
           ))}
-          <article className="service-tile overflow-hidden rounded-md bg-card">
+          <article className="service-tile flex h-full flex-col overflow-hidden rounded-md bg-card">
             <Link to="/sandwich-panel-riyadh" className="block aspect-[5/4] overflow-hidden">
               <img
                 src={serviceSectionPhotos.other.img}
@@ -320,12 +322,15 @@ function Services() {
                 className="h-full w-full object-cover"
               />
             </Link>
-            <div className="px-5 py-5 text-center">
-              <h3 className="text-lg font-bold leading-8 text-primary">تركيب سندويتش بنل</h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            <div className="flex flex-1 flex-col px-4 py-4 text-center">
+              <h3 className="text-base font-bold leading-7 text-primary">تركيب سندويتش بنل</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 غرف وملاحق وأسقف وتقفيل ممرات بألواح سندويتش بنل حسب مساحة ومتطلبات الموقع.
               </p>
-              <Button asChild className="mt-5 bg-gold text-gold-foreground hover:bg-gold/90">
+              <Button
+                asChild
+                className="mt-auto self-center bg-gold text-gold-foreground hover:bg-gold/90"
+              >
                 <Link to="/sandwich-panel-riyadh">
                   عرض المزيد
                   <ArrowLeft />
@@ -359,13 +364,13 @@ function Services() {
 function Features() {
   const icons = [Layers, Sun, Palette, Check, BadgeDollarSign, Wrench];
   return (
-    <section className="bg-secondary py-14">
+    <section className="bg-secondary py-10">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle
           title={`مميزات ${site.name}`}
           text="تصاميم ومقاسات تناسب الموقع، وتواصل مباشر لتحديد الخامات والتشطيبات ومتطلبات التنفيذ."
         />
-        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {businessFeatures.map((feature, i) => {
             const Icon = icons[i] ?? Check;
             return (
@@ -395,10 +400,17 @@ function Gallery({
 }) {
   const items = cat === "الكل" ? gallery : gallery.filter((work) => work.category === cat);
   const serviceLink = cat === "الكل" ? undefined : galleryServiceLinks[cat];
+  // First eight photos only; the button opens the rest of the same category.
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    setExpanded(false);
+  }, [cat]);
+  const visible = expanded ? items : items.slice(0, GALLERY_PREVIEW_COUNT);
+  const remaining = items.length - visible.length;
   return (
-    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-6 md:py-10">
+    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-6 md:py-8">
       <SectionTitle title="معرض أعمالنا" text="صور الأعمال وتفاصيل الخامة والاستخدام." />
-      <div className="mb-8 flex flex-wrap justify-center gap-2">
+      <div className="mb-5 flex flex-wrap justify-center gap-2">
         {(["الكل", ...galleryCategories] as const).map((category) => (
           <Button
             key={category}
@@ -421,11 +433,22 @@ function Gallery({
           </Button>
         </div>
       )}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((work) => (
-          <WorkPhotoCard key={work.img} work={work} />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {visible.map((work) => (
+          <WorkPhotoCard key={work.img} work={work} compact />
         ))}
       </div>
+      {remaining > 0 && (
+        <div className="mt-6 text-center">
+          <Button
+            variant="outline"
+            className="font-bold"
+            onClick={() => setExpanded(true)}
+          >
+            عرض المزيد من أعمالنا ({remaining})
+          </Button>
+        </div>
+      )}
       {items.length === 0 && (
         <p className="text-center text-sm leading-8 text-muted-foreground">
           لا توجد صور لهذا التصنيف بعد. تواصل معنا عبر واتساب لإرسال صور أعمالك وإضافتها هنا.
@@ -444,10 +467,27 @@ function Index() {
   return (
     <main>
       <Hero />
-      <Gallery cat={cat} setCat={setCat} />
-      <Introduction />
       <Services />
+      <Gallery cat={cat} setCat={setCat} />
       <Features />
+      <Introduction />
+      <section className="bg-secondary px-5 py-8">
+        <div className="mx-auto max-w-6xl text-center">
+          <h2 className="text-2xl font-bold text-primary">نخدم مشاريعك في {site.city}</h2>
+          <p className="mt-3 flex items-center justify-center gap-2 text-sm leading-7 text-muted-foreground">
+            <MapPin className="size-4 shrink-0" />
+            {site.locationLabel}
+          </p>
+          <Button asChild variant="link" className="mt-2">
+            <a
+              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بتحديد موعد معاينة للموقع")}`}
+            >
+              تحديد موعد معاينة
+              <ArrowLeft />
+            </a>
+          </Button>
+        </div>
+      </section>
       <section className="bg-primary px-5 py-10 text-primary-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-right">
           <div>
@@ -473,23 +513,6 @@ function Index() {
               </a>
             </Button>
           </div>
-        </div>
-      </section>
-      <section className="bg-secondary px-5 py-12">
-        <div className="mx-auto max-w-6xl text-center">
-          <h2 className="text-2xl font-bold text-primary">نخدم مشاريعك في {site.city}</h2>
-          <p className="mt-4 flex items-center justify-center gap-2 text-sm leading-8 text-muted-foreground">
-            <MapPin className="size-4 shrink-0" />
-            {site.locationLabel}
-          </p>
-          <Button asChild variant="link" className="mt-3">
-            <a
-              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("أرغب بتحديد موعد معاينة للموقع")}`}
-            >
-              تحديد موعد معاينة
-              <ArrowLeft />
-            </a>
-          </Button>
         </div>
       </section>
     </main>

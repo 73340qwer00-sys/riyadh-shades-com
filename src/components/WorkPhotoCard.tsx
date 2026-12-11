@@ -3,10 +3,18 @@ import { MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 import { gallery, galleryCategoryLabel } from "@/lib/services";
 
-export function WorkPhotoCard({ work }: { work: (typeof gallery)[number] }) {
+export function WorkPhotoCard({
+  work,
+  compact = false,
+}: {
+  work: (typeof gallery)[number];
+  compact?: boolean;
+}) {
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card shadow-service">
-      <div className="aspect-[4/3] overflow-hidden bg-secondary">
+      <div
+        className={`overflow-hidden bg-secondary ${compact ? "aspect-[16/10]" : "aspect-[4/3]"}`}
+      >
         <img
           src={work.img}
           alt={work.alt ?? work.title}
@@ -16,11 +24,17 @@ export function WorkPhotoCard({ work }: { work: (typeof gallery)[number] }) {
           className={`h-full w-full ${work.category === "مظلات لكسان" || work.category === "مظلات مدارس" ? "object-contain" : "object-cover"}`}
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col ${compact ? "p-4" : "p-5"}`}>
         <span className="text-xs font-bold text-primary">{galleryCategoryLabel(work.category)}</span>
-        <h3 className="mt-2 text-lg font-bold leading-8">{work.title}</h3>
-        <p className="mt-3 text-sm leading-7 text-muted-foreground">{work.description}</p>
-        <dl className="mb-5 mt-4 space-y-3 border-t border-border pt-4 text-sm leading-7">
+        <h3 className={`mt-2 font-bold ${compact ? "text-base leading-7" : "text-lg leading-8"}`}>
+          {work.title}
+        </h3>
+        <p className={`mt-2 text-sm text-muted-foreground ${compact ? "leading-6" : "leading-7"}`}>
+          {work.description}
+        </p>
+        <dl
+          className={`mt-3 space-y-2 border-t border-border text-sm leading-6 ${compact ? "mb-4 pt-3" : "mb-5 pt-4"}`}
+        >
           <div>
             <dt className="font-bold">الخامة</dt>
             <dd className="text-muted-foreground">{work.material}</dd>
