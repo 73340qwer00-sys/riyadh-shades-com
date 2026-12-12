@@ -86,6 +86,12 @@ export function SiteHeader() {
           >
             الرئيسية
           </Link>
+          <a href="/#gallery" className="px-2 py-6 text-xs font-bold hover:text-gold">
+            المعرض
+          </a>
+          <a href="/#services" className="px-2 py-6 text-xs font-bold hover:text-gold">
+            الخدمات
+          </a>
           {primaryServices.map((s) => (
             <Link
               key={s.path}
@@ -161,6 +167,20 @@ export function SiteHeader() {
           >
             الرئيسية
           </Link>
+          <a
+            href="/#gallery"
+            onClick={() => setOpen(false)}
+            className="block border-b border-primary-foreground/15 py-3 text-sm font-bold"
+          >
+            معرض الأعمال
+          </a>
+          <a
+            href="/#services"
+            onClick={() => setOpen(false)}
+            className="block border-b border-primary-foreground/15 py-3 text-sm font-bold"
+          >
+            خدماتنا المميزة
+          </a>
           {servicePages.map((s) => (
             <Link
               key={s.path}

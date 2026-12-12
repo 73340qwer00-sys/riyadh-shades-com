@@ -467,8 +467,8 @@ function Index() {
   return (
     <main>
       <Hero />
-      <Services />
       <Gallery cat={cat} setCat={setCat} />
+      <Services />
       <Features />
       <Introduction />
       <section className="bg-secondary px-5 py-8">
