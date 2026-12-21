@@ -85,6 +85,32 @@ function BlogPostPage() {
                   ))}
                 </ul>
               )}
+              {section.subsections && (
+                <div className="mt-6 space-y-6">
+                  {section.subsections.map((sub) => (
+                    <div key={sub.heading}>
+                      <h3 className="text-lg font-bold text-primary">{sub.heading}</h3>
+                      {sub.paragraphs && (
+                        <div className="mt-3 space-y-4 leading-8 text-muted-foreground">
+                          {sub.paragraphs.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                        </div>
+                      )}
+                      {sub.list && (
+                        <ul className="mt-4 space-y-2">
+                          {sub.list.map((item) => (
+                            <li key={item} className="flex items-start gap-2 text-sm leading-7">
+                              <span className="mt-3 size-1.5 shrink-0 rounded-full bg-gold" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
