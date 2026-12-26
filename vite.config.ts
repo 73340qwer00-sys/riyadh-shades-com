@@ -10,6 +10,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Deploy target for self-hosting (Netlify functions + static assets).
+  // Lovable's own builds override this with their pinned preset.
+  nitro: {
+    preset: "netlify",
+  },
   vite: {
     server: {
       host: "0.0.0.0",
