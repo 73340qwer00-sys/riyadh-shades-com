@@ -3,5 +3,8 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  # Node 24 is Netlify's default runtime and matches the firebase packages
+  # (they require Node >= 24.12.0) and the npm 11 lockfile in this repo.
+  NODE_VERSION = "24"
   NITRO_PRESET = "netlify"
+  NPM_FLAGS = "--no-audit --no-fund"
