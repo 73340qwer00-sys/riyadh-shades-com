@@ -116,6 +116,13 @@ export function SiteHeader() {
           >
             المدونة
           </Link>
+          <Link
+            to="/request"
+            className="px-2 py-6 text-xs font-bold hover:text-gold"
+            activeProps={{ className: "text-gold" }}
+          >
+            طلب خدمة
+          </Link>
           <div className="group relative">
             <Button
               variant="ghost"
@@ -208,6 +215,13 @@ export function SiteHeader() {
           <Link to="/blog" onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
             المدونة
           </Link>
+          <Link
+            to="/request"
+            onClick={() => setOpen(false)}
+            className="block py-3 text-sm font-bold"
+          >
+            طلب خدمة
+          </Link>
           <Link to="/about" onClick={() => setOpen(false)} className="block py-3 text-sm">
             من نحن
           </Link>
@@ -275,6 +289,9 @@ export function SiteFooter() {
             </Link>
             <Link to="/roof-insulation-riyadh" className="block text-sm text-brand-ink/80 hover:text-gold">
               عزل اسطح الرياض
+            </Link>
+            <Link to="/request" className="block text-sm text-brand-ink/80 hover:text-gold">
+              طلب خدمة
             </Link>
             <Link to="/blog" className="block text-sm hover:text-gold">
               المدونة

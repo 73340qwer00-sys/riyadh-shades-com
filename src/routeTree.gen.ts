@@ -21,6 +21,7 @@ import { Route as OutdoorMajlisRiyadhRouteImport } from './routes/outdoor-majlis
 import { Route as PergolasRiyadhRouteImport } from './routes/pergolas-riyadh'
 import { Route as PoolShadesRiyadhRouteImport } from './routes/pool-shades-riyadh'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RequestRouteImport } from './routes/request'
 import { Route as RoofInsulationRiyadhRouteImport } from './routes/roof-insulation-riyadh'
 import { Route as SandwichPanelRiyadhRouteImport } from './routes/sandwich-panel-riyadh'
 import { Route as SandwichPanelRoomsRiyadhRouteImport } from './routes/sandwich-panel-rooms-riyadh'
@@ -93,6 +94,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RequestRoute = RequestRouteImport.update({
+  id: '/request',
+  path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoofInsulationRiyadhRoute = RoofInsulationRiyadhRouteImport.update({
   id: '/roof-insulation-riyadh',
   path: '/roof-insulation-riyadh',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/request': typeof RequestRoute
   '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
   '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/request': typeof RequestRoute
   '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
   '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/pergolas-riyadh': typeof PergolasRiyadhRoute
   '/pool-shades-riyadh': typeof PoolShadesRiyadhRoute
   '/privacy': typeof PrivacyRoute
+  '/request': typeof RequestRoute
   '/roof-insulation-riyadh': typeof RoofInsulationRiyadhRoute
   '/sandwich-panel-riyadh': typeof SandwichPanelRiyadhRoute
   '/sandwich-panel-rooms-riyadh': typeof SandwichPanelRoomsRiyadhRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/pergolas-riyadh'
     | '/pool-shades-riyadh'
     | '/privacy'
+    | '/request'
     | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
     | '/sandwich-panel-rooms-riyadh'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/pergolas-riyadh'
     | '/pool-shades-riyadh'
     | '/privacy'
+    | '/request'
     | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
     | '/sandwich-panel-rooms-riyadh'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '/pergolas-riyadh'
     | '/pool-shades-riyadh'
     | '/privacy'
+    | '/request'
     | '/roof-insulation-riyadh'
     | '/sandwich-panel-riyadh'
     | '/sandwich-panel-rooms-riyadh'
@@ -317,6 +329,7 @@ export interface RootRouteChildren {
   PergolasRiyadhRoute: typeof PergolasRiyadhRoute
   PoolShadesRiyadhRoute: typeof PoolShadesRiyadhRoute
   PrivacyRoute: typeof PrivacyRoute
+  RequestRoute: typeof RequestRoute
   RoofInsulationRiyadhRoute: typeof RoofInsulationRiyadhRoute
   SandwichPanelRiyadhRoute: typeof SandwichPanelRiyadhRoute
   SandwichPanelRoomsRiyadhRoute: typeof SandwichPanelRoomsRiyadhRoute
@@ -416,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/request': {
+      id: '/request'
+      path: '/request'
+      fullPath: '/request'
+      preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roof-insulation-riyadh': {
       id: '/roof-insulation-riyadh'
       path: '/roof-insulation-riyadh'
@@ -509,6 +529,7 @@ const rootRouteChildren: RootRouteChildren = {
   PergolasRiyadhRoute: PergolasRiyadhRoute,
   PoolShadesRiyadhRoute: PoolShadesRiyadhRoute,
   PrivacyRoute: PrivacyRoute,
+  RequestRoute: RequestRoute,
   RoofInsulationRiyadhRoute: RoofInsulationRiyadhRoute,
   SandwichPanelRiyadhRoute: SandwichPanelRiyadhRoute,
   SandwichPanelRoomsRiyadhRoute: SandwichPanelRoomsRiyadhRoute,
